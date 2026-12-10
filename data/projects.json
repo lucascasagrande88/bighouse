@@ -9,7 +9,7 @@
       "Motion",
       "3D"
     ],
-    "img": "/assets/projects/hd/reel-2026.webp",
+    "img": "/assets/projects/reel-2025-final-cover.webp",
     "vid": "957330193",
     "body": "Una colección de fragmentos del trabajo de Lucas Casagrande en concepto, diseño, animación y dirección. Piezas para marcas, personajes, producto e identidades audiovisuales se encuentran en un montaje que recorre distintos lenguajes del motion y el 3D.",
     "url": "/work/reel-2026/",
@@ -36,22 +36,23 @@
         "images": [
           {
             "image": "/assets/projects/frames/957330193-01.webp",
-            "title": "Frame del film / 01",
+            "title": "Fotograma 01",
             "description": "REEL / 2025 / Selección de imagen del film"
           },
           {
             "image": "/assets/projects/frames/957330193-02.webp",
-            "title": "Frame del film / 02",
+            "title": "Fotograma 02",
             "description": "REEL / 2025 / Selección de imagen del film"
           },
           {
             "image": "/assets/projects/frames/957330193-03.webp",
-            "title": "Frame del film / 03",
+            "title": "Fotograma 03",
             "description": "REEL / 2025 / Selección de imagen del film"
           }
         ]
       }
-    ]
+    ],
+    "video_poster": "/assets/projects/reel-2025-final-cover.webp"
   },
   {
     "slug": "pandora",
@@ -238,17 +239,17 @@
         "images": [
           {
             "image": "/assets/cases/noorus-fill-film-01.webp",
-            "title": "Frame del film / Frame 01",
+            "title": "Fotograma 01",
             "description": "NOORUS / FILL+ / Frame del film: Frame 01"
           },
           {
             "image": "/assets/cases/noorus-fill-film-02.webp",
-            "title": "Frame del film / Frame 02",
+            "title": "Fotograma 02",
             "description": "NOORUS / FILL+ / Frame del film: Frame 02"
           },
           {
             "image": "/assets/cases/noorus-fill-film-03.webp",
-            "title": "Frame del film / Frame 03",
+            "title": "Fotograma 03",
             "description": "NOORUS / FILL+ / Frame del film: Frame 03"
           }
         ]
@@ -265,7 +266,7 @@
       "3D",
       "Producto"
     ],
-    "img": "/assets/projects/hd/lamicell-v22.webp",
+    "img": "/assets/projects/lamicell-v22-final-cover.webp",
     "body": "Dirección de una película de motion graphics para los protectores ecuestres Lamicell V22, desarrollada con equipo desde el conceptboard hasta el render final y el diseño sonoro. El CGI acerca la mirada al producto mediante detalles de superficie, cambios de escala y visualizaciones de su estructura. La producción se realizó en Cinema 4D y Redshift.",
     "url": "/work/lamicell-v22/",
     "vimeo": "https://vimeo.com/960506224",
@@ -295,7 +296,7 @@
         "supports": "Identifica la línea tecnológica V22. No se incorporaron promesas de rendimiento al texto del caso."
       }
     ],
-    "local_video": "/assets/videos/960506224.mp4",
+    "local_video": "/assets/videos/lamicell-v22-film-1080.mp4",
     "sections": [
       {
         "id": "seleccion-visual",
@@ -306,22 +307,23 @@
         "images": [
           {
             "image": "/assets/cases/lamicell-v22-film-01.webp",
-            "title": "Frame del film / Frame 01",
+            "title": "Fotograma 01",
             "description": "LAMICELL / V22 / Frame del film: Frame 01"
           },
           {
             "image": "/assets/cases/lamicell-v22-film-02.webp",
-            "title": "Frame del film / Frame 02",
+            "title": "Fotograma 02",
             "description": "LAMICELL / V22 / Frame del film: Frame 02"
           },
           {
             "image": "/assets/cases/lamicell-v22-film-03.webp",
-            "title": "Frame del film / Frame 03",
+            "title": "Fotograma 03",
             "description": "LAMICELL / V22 / Frame del film: Frame 03"
           }
         ]
       }
-    ]
+    ],
+    "video_poster": "/assets/projects/lamicell-v22-final-cover.webp"
   },
   {
     "slug": "continuous-reflection",
@@ -440,17 +442,18 @@
     "slug": "toyota",
     "num": "06",
     "title": "TOYOTA GR COROLLA",
-    "sub": "La imagen sale de la pantalla",
+    "sub": "Pantalla anamórfica y spot de lanzamiento",
     "tags": [
       "Anamorfismo",
       "Automotriz",
-      "CGI"
+      "CGI",
+      "TVC"
     ],
     "img": "/assets/projects/hd/toyota.webp",
-    "body": "Una pieza para el lanzamiento del Toyota GR Corolla en Puerto Rico, concebida para una pantalla anamórfica. La perspectiva y la puesta en escena trabajan desde un punto de observación definido para proyectar la presencia del vehículo hacia el espacio exterior.",
+    "body": "Para el lanzamiento del Toyota GR Corolla en Puerto Rico se realizaron una pieza anamórfica para pantalla urbana y un spot horizontal. La primera adapta la perspectiva al punto de vista de la calle. El TVC lleva el mismo universo visual al formato 16:9.",
     "url": "/work/toyota/",
     "vimeo": "https://vimeo.com/930788376",
-    "focus": "Diseñar una lectura espacial clara desde un punto de vista concreto.",
+    "focus": "Dirección visual y encuadres para dos formatos de exhibición.",
     "vid": "930788376",
     "video_status": "exact_title_match",
     "role": null,
@@ -462,6 +465,11 @@
         "url": "https://vimeo.com/930788376",
         "type": "author_vimeo",
         "supports": "Cliente/modelo, territorio y formato del proyecto."
+      },
+      {
+        "title": "TOYOTA Horizontal final TVC / Vimeo de Lucas Casagrande",
+        "url": "https://vimeo.com/833759639",
+        "supports": "Título, autor de la publicación, duración y formato; observación del thumbnail original."
       }
     ],
     "local_video": "/assets/videos/930788376.mp4",
@@ -475,18 +483,42 @@
         "images": [
           {
             "image": "/assets/cases/toyota-film-01.webp",
-            "title": "Frame del film / Frame 01",
+            "title": "Fotograma 01",
             "description": "TOYOTA GR COROLLA / Frame del film: Frame 01"
           },
           {
             "image": "/assets/cases/toyota-film-02.webp",
-            "title": "Frame del film / Frame 02",
+            "title": "Fotograma 02",
             "description": "TOYOTA GR COROLLA / Frame del film: Frame 02"
           },
           {
             "image": "/assets/cases/toyota-film-03.webp",
-            "title": "Frame del film / Frame 03",
+            "title": "Fotograma 03",
             "description": "TOYOTA GR COROLLA / Frame del film: Frame 03"
+          }
+        ]
+      },
+      {
+        "id": "fotogramas-tvc",
+        "nav": "TVC horizontal",
+        "label": "Toyota / TVC horizontal",
+        "title": "Fotogramas del spot horizontal",
+        "description": "Tres encuadres del spot muestran la pista, la arquitectura y los autos dentro del entorno CGI.",
+        "images": [
+          {
+            "image": "/assets/projects/frames/833759639-01.webp",
+            "title": "Fotograma 01",
+            "description": "TOYOTA / TVC / Selección de imagen del film"
+          },
+          {
+            "image": "/assets/projects/frames/833759639-02.webp",
+            "title": "Fotograma 02",
+            "description": "TOYOTA / TVC / Selección de imagen del film"
+          },
+          {
+            "image": "/assets/projects/frames/833759639-03.webp",
+            "title": "Fotograma 03",
+            "description": "TOYOTA / TVC / Selección de imagen del film"
           }
         ]
       }
@@ -604,17 +636,17 @@
         "images": [
           {
             "image": "/assets/cases/snapdragon-pro-film-01.webp",
-            "title": "Frame del film / Frame 01",
+            "title": "Fotograma 01",
             "description": "SNAPDRAGON PRO SERIES / Frame del film: Frame 01"
           },
           {
             "image": "/assets/cases/snapdragon-pro-film-02.webp",
-            "title": "Frame del film / Frame 02",
+            "title": "Fotograma 02",
             "description": "SNAPDRAGON PRO SERIES / Frame del film: Frame 02"
           },
           {
             "image": "/assets/cases/snapdragon-pro-film-03.webp",
-            "title": "Frame del film / Frame 03",
+            "title": "Fotograma 03",
             "description": "SNAPDRAGON PRO SERIES / Frame del film: Frame 03"
           }
         ]
@@ -666,17 +698,17 @@
         "images": [
           {
             "image": "/assets/projects/frames/385192789-01.webp",
-            "title": "Frame del film / 01",
+            "title": "Fotograma 01",
             "description": "CCTV9 / Selección de imagen del film"
           },
           {
             "image": "/assets/projects/frames/385192789-02.webp",
-            "title": "Frame del film / 02",
+            "title": "Fotograma 02",
             "description": "CCTV9 / Selección de imagen del film"
           },
           {
             "image": "/assets/projects/frames/385192789-03.webp",
-            "title": "Frame del film / 03",
+            "title": "Fotograma 03",
             "description": "CCTV9 / Selección de imagen del film"
           }
         ]
@@ -855,17 +887,17 @@
         "images": [
           {
             "image": "/assets/cases/viva-one-film-01.webp",
-            "title": "Frame del film / Frame 01",
+            "title": "Fotograma 01",
             "description": "VIVA ONE / OGILVY / Frame del film: Frame 01"
           },
           {
             "image": "/assets/cases/viva-one-film-02.webp",
-            "title": "Frame del film / Frame 02",
+            "title": "Fotograma 02",
             "description": "VIVA ONE / OGILVY / Frame del film: Frame 02"
           },
           {
             "image": "/assets/cases/viva-one-film-03.webp",
-            "title": "Frame del film / Frame 03",
+            "title": "Fotograma 03",
             "description": "VIVA ONE / OGILVY / Frame del film: Frame 03"
           }
         ]
@@ -930,17 +962,17 @@
         "images": [
           {
             "image": "/assets/projects/frames/832067590-01.webp",
-            "title": "Frame del film / 01",
+            "title": "Fotograma 01",
             "description": "CLARO / REEL DE PERSONAJES / Selección de imagen del film"
           },
           {
             "image": "/assets/projects/frames/832067590-02.webp",
-            "title": "Frame del film / 02",
+            "title": "Fotograma 02",
             "description": "CLARO / REEL DE PERSONAJES / Selección de imagen del film"
           },
           {
             "image": "/assets/projects/frames/832067590-03.webp",
-            "title": "Frame del film / 03",
+            "title": "Fotograma 03",
             "description": "CLARO / REEL DE PERSONAJES / Selección de imagen del film"
           }
         ]
@@ -994,17 +1026,17 @@
         "images": [
           {
             "image": "/assets/cases/gillette-j20-film-01.webp",
-            "title": "Frame del film / Frame 01",
+            "title": "Fotograma 01",
             "description": "GILLETTE J20 / MPC SHANGHAI / Frame del film: Frame 01"
           },
           {
             "image": "/assets/cases/gillette-j20-film-02.webp",
-            "title": "Frame del film / Frame 02",
+            "title": "Fotograma 02",
             "description": "GILLETTE J20 / MPC SHANGHAI / Frame del film: Frame 02"
           },
           {
             "image": "/assets/cases/gillette-j20-film-03.webp",
-            "title": "Frame del film / Frame 03",
+            "title": "Fotograma 03",
             "description": "GILLETTE J20 / MPC SHANGHAI / Frame del film: Frame 03"
           }
         ]
@@ -1086,7 +1118,7 @@
       "3D",
       "Brand"
     ],
-    "img": "/assets/projects/hd/lamicell.webp",
+    "img": "/assets/projects/lamicell-envirogreen-final-cover.webp",
     "body": "Una película CGI para EnviroGreen de Lamicell que conecta el producto ecuestre con un imaginario de naturaleza y fibras. El caso se presenta bajo el concepto The Future is Green y reúne trama, materia y movimiento para construir la imagen de la línea.",
     "url": "/work/lamicell/",
     "vimeo": "https://vimeo.com/676071521",
@@ -1110,7 +1142,7 @@
         "supports": "Video de47segundos y fotograma de tejido observado."
       }
     ],
-    "local_video": "/assets/videos/676071521.mp4",
+    "local_video": "/assets/videos/lamicell-envirogreen-film-1080.mp4",
     "sections": [
       {
         "id": "seleccion-visual",
@@ -1156,7 +1188,8 @@
           }
         ]
       }
-    ]
+    ],
+    "video_poster": "/assets/projects/lamicell-envirogreen-final-cover.webp"
   },
   {
     "slug": "stc-film",
@@ -1202,17 +1235,17 @@
         "images": [
           {
             "image": "/assets/cases/stc-film-film-01.webp",
-            "title": "Frame del film / Frame 01",
+            "title": "Fotograma 01",
             "description": "STC FILM / VIVA / Frame del film: Frame 01"
           },
           {
             "image": "/assets/cases/stc-film-film-02.webp",
-            "title": "Frame del film / Frame 02",
+            "title": "Fotograma 02",
             "description": "STC FILM / VIVA / Frame del film: Frame 02"
           },
           {
             "image": "/assets/cases/stc-film-film-03.webp",
-            "title": "Frame del film / Frame 03",
+            "title": "Fotograma 03",
             "description": "STC FILM / VIVA / Frame del film: Frame 03"
           }
         ]
@@ -1509,17 +1542,17 @@
         "images": [
           {
             "image": "/assets/cases/viva-fiber-film-01.webp",
-            "title": "Frame del film / Frame 01",
+            "title": "Fotograma 01",
             "description": "VIVA FIBER / OGILVY / Frame del film: Frame 01"
           },
           {
             "image": "/assets/cases/viva-fiber-film-02.webp",
-            "title": "Frame del film / Frame 02",
+            "title": "Fotograma 02",
             "description": "VIVA FIBER / OGILVY / Frame del film: Frame 02"
           },
           {
             "image": "/assets/cases/viva-fiber-film-03.webp",
-            "title": "Frame del film / Frame 03",
+            "title": "Fotograma 03",
             "description": "VIVA FIBER / OGILVY / Frame del film: Frame 03"
           }
         ]
@@ -1694,17 +1727,17 @@
         "images": [
           {
             "image": "/assets/projects/frames/592318682-01.webp",
-            "title": "Frame del film / 01",
+            "title": "Fotograma 01",
             "description": "CAT / HOSE SERVICE SOLUTIONS / Selección de imagen del film"
           },
           {
             "image": "/assets/projects/frames/592318682-02.webp",
-            "title": "Frame del film / 02",
+            "title": "Fotograma 02",
             "description": "CAT / HOSE SERVICE SOLUTIONS / Selección de imagen del film"
           },
           {
             "image": "/assets/projects/frames/592318682-03.webp",
-            "title": "Frame del film / 03",
+            "title": "Fotograma 03",
             "description": "CAT / HOSE SERVICE SOLUTIONS / Selección de imagen del film"
           }
         ]
@@ -1784,17 +1817,17 @@
         "images": [
           {
             "image": "/assets/projects/frames/846402098-01.webp",
-            "title": "Frame del film / 01",
+            "title": "Fotograma 01",
             "description": "F1 2022 / Selección de imagen del film"
           },
           {
             "image": "/assets/projects/frames/846402098-02.webp",
-            "title": "Frame del film / 02",
+            "title": "Fotograma 02",
             "description": "F1 2022 / Selección de imagen del film"
           },
           {
             "image": "/assets/projects/frames/846402098-03.webp",
-            "title": "Frame del film / 03",
+            "title": "Fotograma 03",
             "description": "F1 2022 / Selección de imagen del film"
           }
         ]
@@ -1855,17 +1888,17 @@
         "images": [
           {
             "image": "/assets/projects/frames/281125532-01.webp",
-            "title": "Frame del film / 01",
+            "title": "Fotograma 01",
             "description": "VIVA NETWORK / Selección de imagen del film"
           },
           {
             "image": "/assets/projects/frames/281125532-02.webp",
-            "title": "Frame del film / 02",
+            "title": "Fotograma 02",
             "description": "VIVA NETWORK / Selección de imagen del film"
           },
           {
             "image": "/assets/projects/frames/281125532-03.webp",
-            "title": "Frame del film / 03",
+            "title": "Fotograma 03",
             "description": "VIVA NETWORK / Selección de imagen del film"
           }
         ]
@@ -1972,17 +2005,17 @@
         "images": [
           {
             "image": "/assets/projects/frames/599779288-01.webp",
-            "title": "Frame del film / 01",
+            "title": "Fotograma 01",
             "description": "SAINT BODHI / MAD WORLD / Selección de imagen del film"
           },
           {
             "image": "/assets/projects/frames/599779288-02.webp",
-            "title": "Frame del film / 02",
+            "title": "Fotograma 02",
             "description": "SAINT BODHI / MAD WORLD / Selección de imagen del film"
           },
           {
             "image": "/assets/projects/frames/599779288-03.webp",
-            "title": "Frame del film / 03",
+            "title": "Fotograma 03",
             "description": "SAINT BODHI / MAD WORLD / Selección de imagen del film"
           }
         ]
@@ -1999,7 +2032,7 @@
       "Logo",
       "Motion"
     ],
-    "img": "/assets/projects/hd/portsaid.webp",
+    "img": "/assets/projects/portsaid-final-cover.webp",
     "body": "Una firma audiovisual para Portsaid. El nombre aparece como un objeto de relieve sobre un espacio claro, con una puesta que concentra la atención en la tipografía y la luz.",
     "url": "/work/portsaid/",
     "vimeo": "https://vimeo.com/913015151",
@@ -2028,22 +2061,23 @@
         "images": [
           {
             "image": "/assets/projects/frames/913015151-01.webp",
-            "title": "Frame del film / 01",
+            "title": "Fotograma 01",
             "description": "PORTSAID / Selección de imagen del film"
           },
           {
             "image": "/assets/projects/frames/913015151-02.webp",
-            "title": "Frame del film / 02",
+            "title": "Fotograma 02",
             "description": "PORTSAID / Selección de imagen del film"
           },
           {
             "image": "/assets/projects/frames/913015151-03.webp",
-            "title": "Frame del film / 03",
+            "title": "Fotograma 03",
             "description": "PORTSAID / Selección de imagen del film"
           }
         ]
       }
-    ]
+    ],
+    "video_poster": "/assets/projects/portsaid-final-cover.webp"
   },
   {
     "slug": "inegi",
@@ -2084,17 +2118,17 @@
         "images": [
           {
             "image": "/assets/projects/frames/798885470-01.webp",
-            "title": "Frame del film / 01",
+            "title": "Fotograma 01",
             "description": "INEGI / PEPPERMELON / Selección de imagen del film"
           },
           {
             "image": "/assets/projects/frames/798885470-02.webp",
-            "title": "Frame del film / 02",
+            "title": "Fotograma 02",
             "description": "INEGI / PEPPERMELON / Selección de imagen del film"
           },
           {
             "image": "/assets/projects/frames/798885470-03.webp",
-            "title": "Frame del film / 03",
+            "title": "Fotograma 03",
             "description": "INEGI / PEPPERMELON / Selección de imagen del film"
           }
         ]
@@ -2173,74 +2207,18 @@
         "images": [
           {
             "image": "/assets/projects/frames/729863076-01.webp",
-            "title": "Frame del film / 01",
+            "title": "Fotograma 01",
             "description": "SOFASUMMIT / Selección de imagen del film"
           },
           {
             "image": "/assets/projects/frames/729863076-02.webp",
-            "title": "Frame del film / 02",
+            "title": "Fotograma 02",
             "description": "SOFASUMMIT / Selección de imagen del film"
           },
           {
             "image": "/assets/projects/frames/729863076-03.webp",
-            "title": "Frame del film / 03",
+            "title": "Fotograma 03",
             "description": "SOFASUMMIT / Selección de imagen del film"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "slug": "toyota-tvc",
-    "num": "28",
-    "title": "TOYOTA / TVC",
-    "sub": "Velocidad en un mundo construido",
-    "tags": [
-      "Automotriz",
-      "TVC",
-      "CGI"
-    ],
-    "img": "/assets/projects/hd/toyota-tvc.webp",
-    "body": "Una pieza horizontal de Toyota donde los vehículos recorren una puesta CGI de fuerte identidad gráfica. El rojo, la arquitectura y el punto de vista construyen la energía de la escena.",
-    "url": "/work/toyota-tvc/",
-    "vimeo": "https://vimeo.com/833759639",
-    "focus": "Dar continuidad al recorrido de los autos y hacer que cada encuadre sostenga la presencia del producto.",
-    "vid": "833759639",
-    "video_status": "exact_title_match",
-    "role": null,
-    "category": "Motion y CGI",
-    "context": "TVC horizontal / Toyota",
-    "duration": 16,
-    "sources": [
-      {
-        "title": "TOYOTA Horizontal final TVC / Vimeo de Lucas Casagrande",
-        "url": "https://vimeo.com/833759639",
-        "supports": "Título, autor de la publicación, duración y formato; observación del thumbnail original."
-      }
-    ],
-    "local_video": "/assets/videos/833759639.mp4",
-    "sections": [
-      {
-        "id": "seleccion-visual",
-        "nav": "Imágenes",
-        "label": "TOYOTA / TVC / Selección visual",
-        "title": "La imagen, en detalle.",
-        "description": "Composición, luz y materialidad en una selección de imágenes del proyecto.",
-        "images": [
-          {
-            "image": "/assets/projects/frames/833759639-01.webp",
-            "title": "Frame del film / 01",
-            "description": "TOYOTA / TVC / Selección de imagen del film"
-          },
-          {
-            "image": "/assets/projects/frames/833759639-02.webp",
-            "title": "Frame del film / 02",
-            "description": "TOYOTA / TVC / Selección de imagen del film"
-          },
-          {
-            "image": "/assets/projects/frames/833759639-03.webp",
-            "title": "Frame del film / 03",
-            "description": "TOYOTA / TVC / Selección de imagen del film"
           }
         ]
       }

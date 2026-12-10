@@ -182,3 +182,39 @@
 .portfolio-archive-film iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; }
 .portfolio-archive-film p { padding: 12px 14px; }
 .portfolio-archive-film p a { text-decoration: underline; text-underline-offset: 4px; }
+
+.work-index .gallery-head,
+.work-index #project-grid,
+.work-index .filter-bar,
+.work-index .selection-count {
+  max-width: 1480px;
+  margin-inline: auto;
+}
+.work-index .gallery-head { padding-block: clamp(34px, 5vw, 68px) 22px; }
+.work-index .gallery-head h1 {
+  font-size: clamp(42px, 7vw, 96px);
+  line-height: .95;
+  margin-top: 8px;
+  text-wrap: balance;
+}
+.work-index .gallery-head h1 .italic { display: inline; }
+.work-index .gallery-head > p:not(.eyebrow) { margin-top: 18px; line-height: 1.55; }
+.work-index .gallery-head .actions { margin-top: 18px; }
+.work-index .filter-bar { padding-bottom: 14px; }
+.work-index .selection-count { margin-bottom: 18px; }
+.work-index #project-grid { gap: clamp(22px, 4vw, 52px) clamp(14px, 2vw, 26px); }
+.work-index #project-grid .work-image { aspect-ratio: 16 / 9; }
+.work-index #project-grid .work-meta { margin-top: 10px; }
+.work-index #project-grid .work-open {
+  width: 36px;
+  height: 36px;
+  right: 12px;
+  bottom: 12px;
+  font-size: 18px;
+}
+.work-index #project-grid .work-meta h3 { font-size: clamp(16px, 1.65vw, 22px); }
+.work-index #project-grid .work-meta p { font-size: 13px; color: #b1b2a8; }
+@media (max-width: 700px) {
+  .work-index .gallery-head .actions { margin-top: 14px; }
+  .work-index #project-grid .work-open { right: 9px; bottom: 9px; }
+}

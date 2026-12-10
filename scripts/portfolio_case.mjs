@@ -3,12 +3,14 @@ const language = {
   es: {
     styleframes: 'Styleframes', pieces: 'Piezas', process: 'Proceso', film: 'Video',
     navigate: 'Contenido del caso', frames: 'Fotogramas del film', archive: 'Material complementario de Behance',
-    enlarge: 'Ampliar', next: 'Proyecto siguiente', previous: 'Proyecto anterior'
+    enlarge: 'Ampliar', next: 'Proyecto siguiente', previous: 'Proyecto anterior',
+    all: 'Todos los proyectos', about: 'Sobre el proyecto', play: 'Reproducir', production: 'Arte de producción'
   },
   en: {
     styleframes: 'Styleframes', pieces: 'Deliverables', process: 'Process', film: 'Film',
     navigate: 'Case study contents', frames: 'Film stills', archive: 'Additional material from Behance',
-    enlarge: 'Enlarge', next: 'Next project', previous: 'Previous project'
+    enlarge: 'Enlarge', next: 'Next project', previous: 'Previous project',
+    all: 'All projects', about: 'About the project', play: 'Play film', production: 'Production artwork'
   }
 };
 
@@ -32,14 +34,16 @@ const visualStage = {
 
 function subsection(html, strings, slug) {
   const id = html.match(/<section[^>]+\bid="([^"]+)"/)?.[1];
-  let block = html.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/, (_, attrs, title) => (
-    '<h3' + attrs + '>' + (id === 'seleccion-visual' && /La imagen, en detalle|The image, in detail/.test(title) ? strings.frames : title) + '</h3>'
-  ));
-  if (id === 'seleccion-visual') {
-    block = block.replace(/<p>Composición, luz y materialidad en una selección de imágenes del proyecto\.<\/p>/, '')
-      .replace(/<p>Composition, light and materiality in a selection of project images\.<\/p>/, '');
-  }
-  return {id, html:block, stage:stageById[id] ?? (id === 'seleccion-visual' ? visualStage[slug] : undefined) ?? 'pieces'};
+  const selection = id === 'seleccion-visual';
+  const stage = stageById[id] ?? (selection ? visualStage[slug] : undefined) ?? 'pieces';
+  const genericTitle = selection && /<h2[^>]*>(?:La imagen, en detalle|The image, in detail)/.test(html);
+  const block = html.replace(/<p class="eyebrow">[\s\S]*?<\/p>/, '')
+    .replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/, (_, attrs, title) => {
+      const heading = genericTitle ? (stage === 'process' ? strings.production : strings.frames) : title;
+      return '<h3' + attrs + '>' + heading + '</h3>';
+    })
+    .replace(/<p>(?:Composición, luz y materialidad en una selección de imágenes del proyecto|Composition, light and materiality in a selection of project images)\.<\/p>/, '');
+  return {html:block, stage, filmStills:genericTitle && stage === 'pieces'};
 }
 
 function figure(item, lang, zoom) {
@@ -84,8 +88,8 @@ function dossier(externalArchive, lang) {
 
 function indexLinks(chapters, lang) {
   const strings = language[lang];
-  const items = [['film', strings.film], ...chapters.map(({stage}) => [stage, strings[stage]])];
-  return '<nav class="casework-nav shell" aria-label="' + strings.navigate + '">' +
+  const items = [['film', strings.film], ...chapters.map(({stage, title}) => [stage, title]), ['about', strings.about]];
+  return '<nav class="casework-nav" aria-label="' + strings.navigate + '">' +
     items.map(([key,title]) => '<a href="#case-' + key + '">' + title + ' <span aria-hidden="true">↘</span></a>').join('') + '</nav>';
 }
 
@@ -99,7 +103,8 @@ function rankedPager(original, slug, rank, titles, lang) {
   const item = (id,text) => '<a href="' + prefix + '/work/' + id + '/"><small>' + text +
     '</small><strong>' + escape(titles[id] || id) + '</strong></a>';
   return original.replace(/(<nav[^>]*>)[\s\S]*?(<\/nav>)/, (_,start,end) => (
-    start + item(prev,'← ' + s.previous) + item(next,s.next + ' →') + end
+    start + item(prev,'← ' + s.previous) + '<a class="case-pager-index" href="' + prefix + '/work/">' +
+    s.all + '</a>' + item(next,s.next + ' →') + end
   ));
 }
 
@@ -119,18 +124,38 @@ export function editCasePage(html, slug, lang, editorial, rank) {
     const additions = content[stage];
     if (!sectionsInStage.length && !additions) return [];
     const note = additions?.intro?.[lang];
+    const stillsOnly = !additions && sectionsInStage.length === 1 && sectionsInStage[0].filmStills;
+    const title = stillsOnly ? strings.frames : strings[stage];
+    const groups = sectionsInStage.map(section => (
+      stillsOnly ? section.html.replace(/<div class="section-top">[\s\S]*?<\/h3><\/div><\/div>/, '') : section.html
+    )).join('\n');
     const markup = '<section class="casework-chapter casework-' + stage + '" id="case-' + stage + '" aria-labelledby="case-title-' + stage + '">' +
-      '<div class="casework-heading shell"><h2 id="case-title-' + stage + '">' + strings[stage] + '</h2>' +
+      '<div class="casework-heading shell"><h2 id="case-title-' + stage + '">' + title + '</h2>' +
       (note ? '<p>' + escape(note) + '</p>' : '') + '</div>' +
       (additions ? '<div class="shell casework-curated">' + storyboard(additions.steps,lang) + gallery(additions.media,lang) + '</div>' : '') +
-      sectionsInStage.map(section => section.html).join('\n') + '</section>';
-    return [{stage,markup}];
+      groups + '</section>';
+    return [{stage,title,markup}];
   });
   const archiveLink = dossier(archive, lang);
-  const filmBlock = film[0].replace('<section class="case-media"', '<section id="case-film" class="case-media"');
-  const casePage = [head[0], filmBlock, indexLinks(chapters,lang), ...chapters.map(({markup}) => markup),
-    archiveLink, credits[0], rankedPager(pager[0],slug,rank,editorial.titles[lang],lang)].join('\n');
-  return html.slice(0,head.index) + casePage + html.slice(pager.index + pager[0].length);
+  const filmGeometry = content.film;
+  const ratio = filmGeometry ? ' style="--case-film-ratio:' + Number(filmGeometry.w) + ' / ' + Number(filmGeometry.h) + '"' : '';
+  const filmBlock = film[0].replace(/<section(?: id="case-film")? class="case-media"/,
+    '<section id="case-film" class="case-media"' + ratio)
+    .replace(/(<button[^>]+class="video-load"[^>]*>[\s\S]*?)(<\/button>)/,
+      '$1<span class="case-play" aria-hidden="true"><span>▶</span>' + strings.play + '</span>$2');
+  const prefix = lang === 'en' ? '/en' : '';
+  const titleBlock = head[0].replace(/<p class="eyebrow">[\s\S]*?<\/p>/,
+    '<a class="case-back" href="' + prefix + '/work/"><span aria-hidden="true">←</span>' + strings.all + '</a>');
+  const about = credits[0].replace('<section class="case-body shell"><div>',
+    '<section class="case-body shell" id="case-about" aria-labelledby="case-about-title"><div><h2 id="case-about-title">' +
+    strings.about + '</h2>');
+  const layoutClass = filmGeometry?.limited ? 'case-layout case-layout-compact' : 'case-layout';
+  const layout = ['<div class="' + layoutClass + '">',filmBlock,indexLinks(chapters,lang),'<div class="casework-content">',
+    ...chapters.map(({markup}) => markup),archiveLink,about,'</div></div>'].join('\n');
+  const casePage = '<div class="case-shell">' + [titleBlock,layout,
+    rankedPager(pager[0],slug,rank,editorial.titles[lang],lang)].join('\n') + '</div>';
+  return html.slice(0,head.index).replace(/<main id="main">/,'<main id="main" class="project-case">') +
+    casePage + html.slice(pager.index + pager[0].length);
 }
 
 

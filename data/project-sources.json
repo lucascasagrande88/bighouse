@@ -45,7 +45,18 @@
       "verified_title": "TOYOTA GR COROLLA - Puerto Rico Launch - Anamorphic screen",
       "author": "Lucas Casagrande",
       "credits": "",
-      "basis": "Public Vimeo metadata and visually inspected public poster. Descriptive prose is editorial observation; no additional production credits inferred."
+      "basis": "Public Vimeo metadata and visually inspected public poster. Descriptive prose is editorial observation; no additional production credits inferred.",
+      "clips": [
+        {
+          "slug": "toyota-tvc",
+          "source_url": "https://vimeo.com/833759639",
+          "metadata_url": "https://vimeo.com/api/v2/video/833759639.json",
+          "verified_title": "TOYOTA Horizontal final TVC",
+          "author": "Lucas Casagrande",
+          "credits": "",
+          "basis": "Public author profile, exact Vimeo title and visually inspected public poster. New prose is editorial description of observed imagery; no additional production credits or project dates inferred."
+        }
+      ]
     },
     {
       "slug": "viva-one",
@@ -235,15 +246,6 @@
       "source_url": "https://vimeo.com/729868269",
       "metadata_url": "https://vimeo.com/api/v2/video/729868269.json",
       "verified_title": "UniCards-Animatic.mp4",
-      "author": "Lucas Casagrande",
-      "credits": "",
-      "basis": "Public author profile, exact Vimeo title and visually inspected public poster. New prose is editorial description of observed imagery; no additional production credits or project dates inferred."
-    },
-    {
-      "slug": "toyota-tvc",
-      "source_url": "https://vimeo.com/833759639",
-      "metadata_url": "https://vimeo.com/api/v2/video/833759639.json",
-      "verified_title": "TOYOTA Horizontal final TVC",
       "author": "Lucas Casagrande",
       "credits": "",
       "basis": "Public author profile, exact Vimeo title and visually inspected public poster. New prose is editorial description of observed imagery; no additional production credits or project dates inferred."

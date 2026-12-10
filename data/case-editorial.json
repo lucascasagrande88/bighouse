@@ -195,6 +195,22 @@
             }
           }
         ]
+      },
+      "pieces": {
+        "media": [
+          {
+            "type": "video",
+            "id": "tvc",
+            "src": "/assets/videos/833759639.mp4",
+            "poster": "/assets/projects/hd/toyota-tvc.webp",
+            "w": 1280,
+            "h": 720,
+            "caption": {
+              "es": "Spot horizontal · TVC",
+              "en": "Horizontal spot · TVC"
+            }
+          }
+        ]
       }
     },
     "pandora": {
@@ -317,6 +333,10 @@
             "wide": true
           }
         ]
+      },
+      "film": {
+        "w": 1260,
+        "h": 720
       }
     },
     "saint-bodhi": {
@@ -466,8 +486,8 @@
       },
       "process": {
         "intro": {
-          "es": "El animatic fija los movimientos de cámara. Los cortes muestran cómo se abren las capas del producto para explicar su construcción.",
-          "en": "The animatic sets the camera movement. The cutaways show how the layers open up to explain the boot’s construction."
+          "es": "Los cortes separan las capas del protector. Las pruebas de superficie muestran cómo se trabajó la forma y la textura del neopreno.",
+          "en": "Cutaways separate the layers of the protector. Surface studies show how the shape and neoprene texture were developed."
         },
         "media": [
           {
@@ -508,17 +528,6 @@
             "caption": {
               "es": "Exploración de la forma",
               "en": "Shape exploration"
-            }
-          },
-          {
-            "type": "video",
-            "src": "/assets/casework/lamicell-v22/archive-motion-01.mp4",
-            "poster": "/assets/casework/lamicell-v22/archive-motion-01.webp",
-            "w": 960,
-            "h": 540,
-            "caption": {
-              "es": "Animatic de V22 · cámara y montaje",
-              "en": "V22 animatic · camera and editing"
             }
           }
         ]
@@ -902,6 +911,11 @@
             }
           }
         ]
+      },
+      "film": {
+        "w": 574,
+        "h": 322,
+        "limited": true
       }
     },
     "sofasummit": {
@@ -934,6 +948,10 @@
             }
           }
         ]
+      },
+      "film": {
+        "w": 1138,
+        "h": 718
       }
     },
     "portsaid": {

@@ -137,10 +137,12 @@ function replaceRequired(html, pattern, replacement) {
 }
 
 function addAssets(html, isCase = false) {
-  html = html.replace(/<link rel="stylesheet" href="\/assets\/(?:portfolio-archive|portfolio-case)\.css\?v=\d+">|<script src="\/assets\/portfolio-archive\.js\?v=\d+" defer><\/script>/g, '');
+  html = html.replace(/<link rel="stylesheet" href="\/assets\/(?:portfolio-archive|portfolio-case)\.css\?v=\d+">|<script src="\/assets\/(?:portfolio-archive|portfolio-case)\.js\?v=\d+" defer><\/script>/g, '');
+  const caseScript = html.includes('class="project-case"')
+    ? '<script src="/assets/portfolio-case.js?v=1" defer></script>' : '';
   return replaceRequired(html, /<\/head>/,
-    '<link rel="stylesheet" href="/assets/portfolio-archive.css?v=4">' +
-    (isCase ? '<link rel="stylesheet" href="/assets/portfolio-case.css?v=2">' : '') +
+    '<link rel="stylesheet" href="/assets/portfolio-archive.css?v=5">' +
+    (isCase ? '<link rel="stylesheet" href="/assets/portfolio-case.css?v=3">' : '') + caseScript +
     '<script src="/assets/portfolio-archive.js?v=3" defer></script></head>'
   );
 }
@@ -170,6 +172,7 @@ export function renderPages(pages, data, editorial) {
       /(<section class="all-grid shell" id="project-grid"[^>]*>)[\s\S]*?(<\/section>)/,
       (_, start, end) => start + ordered.join('\n') + end
     );
+    work = work.replace('<main id="main">','<main id="main" class="work-index">');
     if (renderedReel.test(work)) {
       work = work.replace(renderedReel, () => brandStrip);
     } else {

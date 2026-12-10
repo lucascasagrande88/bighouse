@@ -113,6 +113,16 @@
   status = 301
 
 [[redirects]]
+  from = "/work/toyota-tvc/*"
+  to = "/work/toyota/#tvc"
+  status = 301
+
+[[redirects]]
+  from = "/en/work/toyota-tvc/*"
+  to = "/en/work/toyota/#tvc"
+  status = 301
+
+[[redirects]]
   from = "/en/*"
   to = "/en/404.html"
   status = 404
