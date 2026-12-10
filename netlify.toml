@@ -91,7 +91,7 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
-    Content-Security-Policy = "default-src 'self'; img-src 'self' data: https://framerusercontent.com https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; frame-src https://player.vimeo.com https://www.youtube-nocookie.com; connect-src 'self' https://player.vimeo.com https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self'; base-uri 'self'; form-action 'self'"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data: https://framerusercontent.com https://mir-s3-cdn-cf.behance.net https://upload.wikimedia.org https://p3.aprimocdn.net https://dezigma.com https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; frame-src https://player.vimeo.com https://www.youtube-nocookie.com; connect-src 'self' https://player.vimeo.com https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self' https://cdn-prod-ccv.adobe.com; base-uri 'self'; form-action 'self'"
 
 # Long-cache static assets, always revalidate HTML
 [[headers]]
