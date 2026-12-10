@@ -161,7 +161,13 @@
         "es": "Texturas pixeladas, saltos de escala y loops gráficos. Incluye el film completo y una selección de imágenes.",
         "en": "Pixel textures, jumps in scale and graphic loops. This entry includes the complete film and a selection of images."
       },
-      "video": "https://cdn-prod-ccv.adobe.com/A_X-AVtMtzH/rend/A_X-AVtMtzH_576.mp4"
+      "loop": {
+        "src": "/assets/behance/163847863/weird-wednesday-loop.gif",
+        "w": 1200,
+        "h": 262
+      },
+      "embed": "https://drive.google.com/file/d/1ItBQ0AI4gGd4AR0WYnTwGjdCvuK3vA3r/preview",
+      "filmUrl": "https://drive.google.com/file/d/1ItBQ0AI4gGd4AR0WYnTwGjdCvuK3vA3r/view"
     },
     {
       "id": "87768357",

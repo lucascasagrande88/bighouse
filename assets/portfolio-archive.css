@@ -166,3 +166,17 @@
   .portfolio-brand-controls button { width: 36px; height: 38px; }
   .portfolio-archive-caption { font-size: 13px; }
 }
+
+.portfolio-archive-loop {
+  margin-bottom: 18px;
+  background: #171a15;
+}
+.portfolio-archive-loop img { display: block; width: 100%; height: auto; }
+.portfolio-archive-film {
+  margin-bottom: 22px;
+  border: 1px solid var(--rule);
+}
+.portfolio-archive-film summary { cursor: pointer; padding: 14px; }
+.portfolio-archive-film iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; }
+.portfolio-archive-film p { padding: 12px 14px; }
+.portfolio-archive-film p a { text-decoration: underline; text-underline-offset: 4px; }

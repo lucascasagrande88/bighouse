@@ -10,7 +10,7 @@ const copy = {
     all: 'Ver todos los proyectos del archivo', original: 'Proyecto en Behance', fullCase: 'Ver el caso completo',
     film: 'Ver en Vimeo', gif: 'Ver GIF animado', visual: 'Imagen del proyecto', close: 'Cerrar', open: 'Abrir',
     caseTitle: 'Material de archivo', caseNav: 'Archivo de Behance', browse: 'Explorar el archivo de Behance',
-    videoLabel: 'Video del proyecto'
+    videoLabel: 'Video del proyecto', fullFilm: 'Ver film completo', driveFilm: 'Abrir el film en Drive'
   },
   en: {
     brands: 'Brands in the portfolio', brandNote: 'Projects made with studios, agencies and production teams.',
@@ -19,7 +19,7 @@ const copy = {
     all: 'See every project in the archive', original: 'Project on Behance', fullCase: 'View the full case study',
     film: 'Watch on Vimeo', gif: 'View animated GIF', visual: 'Project image', close: 'Close', open: 'Open',
     caseTitle: 'From the archive', caseNav: 'Behance archive', browse: 'Explore the Behance archive',
-    videoLabel: 'Project video'
+    videoLabel: 'Project video', fullFilm: 'Watch the full film', driveFilm: 'Open the film in Drive'
   }
 };
 
@@ -65,6 +65,13 @@ function gallery(p, images, lang) {
 }
 
 function video(p, lang) {
+  const t = copy[lang];
+  if (p.embed) {
+    return '<div class="portfolio-archive-loop">' + imageTag(p.loop, p.title + ' · ' + t.gif) + '</div>' +
+      '<details class="portfolio-archive-film"><summary>' + t.fullFilm + '</summary>' +
+      '<iframe src="' + escapeHtml(p.embed) + '" title="' + escapeHtml(p.title + ' · ' + t.videoLabel) +
+      '" loading="lazy" allowfullscreen></iframe><p>' + link(p.filmUrl, t.driveFilm) + '</p></details>';
+  }
   if (!p.video) return '';
   return '<video class="portfolio-archive-video" controls playsinline preload="none" poster="' + escapeHtml(p.media[0].src) +
     '" aria-label="' + escapeHtml(p.title + ' · ' + copy[lang].videoLabel) + '">' +
@@ -126,7 +133,7 @@ function replaceRequired(html, pattern, replacement) {
 }
 
 function addAssets(html) {
-  return replaceRequired(html, /<\/head>/, '<link rel="stylesheet" href="/assets/portfolio-archive.css?v=1"><script src="/assets/portfolio-archive.js?v=1" defer></script></head>');
+  return replaceRequired(html, /<\/head>/, '<link rel="stylesheet" href="/assets/portfolio-archive.css?v=2"><script src="/assets/portfolio-archive.js?v=1" defer></script></head>');
 }
 
 function renderPages(pages, data) {
