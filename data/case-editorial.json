@@ -1,29 +1,110 @@
 {
   "marks": {
-    "Toyota": "/assets/portfolio-marks/toyota.svg",
-    "Snapdragon": "/assets/portfolio-marks/snapdragon.svg",
-    "Starbucks": "/assets/portfolio-marks/starbucks.svg",
-    "Sony": "/assets/portfolio-marks/sony.svg",
-    "Coca-Cola": "/assets/portfolio-marks/cocacola.svg",
-    "CAT": "/assets/portfolio-marks/caterpillar.svg",
-    "Fórmula 1": "/assets/portfolio-marks/f1.svg",
-    "ESL": "/assets/portfolio-marks/eslgaming.svg",
-    "Gillette": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Gillette_logo.svg",
-    "CCTV": "https://upload.wikimedia.org/wikipedia/commons/d/d3/CCTVNewLogo.svg",
-    "MTV": "https://upload.wikimedia.org/wikipedia/commons/7/76/MTV_Logo.svg",
-    "Disney Channel": "https://upload.wikimedia.org/wikipedia/commons/6/6c/2014_Disney_Channel_logo.svg",
-    "Claro": "https://upload.wikimedia.org/wikipedia/commons/9/99/Logo_de_Claro.svg",
-    "La Roche-Posay": "https://upload.wikimedia.org/wikipedia/commons/4/47/La_Roche-Posay_%28brand%29.svg",
-    "Pampa Energía": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Pampa_energia_arg_logo.svg",
-    "STC": "https://upload.wikimedia.org/wikipedia/commons/e/e3/STC-01.svg",
-    "Disney XD": "https://upload.wikimedia.org/wikipedia/commons/2/28/2009_Disney_XD_logo.svg",
-    "History Channel": "https://upload.wikimedia.org/wikipedia/commons/1/1b/History_Channel_logo_%28old%29.svg",
-    "Tigo": "https://upload.wikimedia.org/wikipedia/commons/6/69/Logo_Tigo.svg",
-    "Comedy Central": "https://upload.wikimedia.org/wikipedia/commons/5/54/Comedy_Central.svg",
-    "Ogilvy": "https://upload.wikimedia.org/wikipedia/commons/8/83/Ogilvy-Logo.svg",
-    "Animax": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Animax_logo.svg",
-    "Pandora": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Pandora_logo_2025.svg",
-    "Pampers": "https://dezigma.com/files/logos/pampers/icon.svg"
+    "Toyota": {
+      "src": "/assets/brand-marks/toyota.png",
+      "w": 247,
+      "h": 169
+    },
+    "Disney Channel": {
+      "src": "/assets/brand-marks/disney-channel.png",
+      "w": 402,
+      "h": 169
+    },
+    "Coca-Cola": {
+      "src": "/assets/brand-marks/coca-cola.png",
+      "w": 494,
+      "h": 158
+    },
+    "Gillette": {
+      "src": "/assets/brand-marks/gillette.png",
+      "w": 494,
+      "h": 123
+    },
+    "Pandora": {
+      "src": "/assets/brand-marks/pandora.png",
+      "w": 463,
+      "h": 98
+    },
+    "Fórmula 1": {
+      "src": "/assets/brand-marks/formula-1.png",
+      "w": 494,
+      "h": 127
+    },
+    "Sony": {
+      "src": "/assets/brand-marks/sony.png",
+      "w": 494,
+      "h": 91
+    },
+    "Starbucks": {
+      "src": "/assets/brand-marks/starbucks.png",
+      "w": 170,
+      "h": 169
+    },
+    "MTV": {
+      "src": "/assets/brand-marks/mtv.png",
+      "w": 219,
+      "h": 169
+    },
+    "CCTV": {
+      "src": "/assets/brand-marks/cctv.png",
+      "w": 458,
+      "h": 169
+    },
+    "Snapdragon": {
+      "src": "/assets/brand-marks/snapdragon.png",
+      "w": 169,
+      "h": 169
+    },
+    "CAT": {
+      "src": "/assets/brand-marks/cat.png",
+      "w": 276,
+      "h": 169
+    },
+    "Claro": {
+      "src": "/assets/brand-marks/claro.png",
+      "w": 458,
+      "h": 169
+    },
+    "La Roche-Posay": {
+      "src": "/assets/brand-marks/la-roche-posay.png",
+      "w": 494,
+      "h": 93
+    },
+    "Pampers": {
+      "src": "/assets/brand-marks/pampers.png",
+      "w": 324,
+      "h": 166
+    },
+    "History Channel": {
+      "src": "/assets/brand-marks/history.png",
+      "w": 183,
+      "h": 169
+    },
+    "Comedy Central": {
+      "src": "/assets/brand-marks/comedy-central.png",
+      "w": 119,
+      "h": 169
+    },
+    "Disney XD": {
+      "src": "/assets/brand-marks/disney-xd.png",
+      "w": 302,
+      "h": 169
+    },
+    "STC": {
+      "src": "/assets/brand-marks/stc.png",
+      "w": 334,
+      "h": 169
+    },
+    "Pampa Energía": {
+      "src": "/assets/brand-marks/pampa-energia.png",
+      "w": 494,
+      "h": 90
+    },
+    "Ogilvy": {
+      "src": "/assets/brand-marks/ogilvy.png",
+      "w": 227,
+      "h": 169
+    }
   },
   "cases": {
     "toyota": {
@@ -33,6 +114,46 @@
           "en": "Art direction studies on the LED screen mockup. The vanishing point stays fixed as the car’s apparent scale changes, from the track to the edge of the frame."
         },
         "media": [
+          {
+            "type": "image",
+            "src": "/assets/casework/toyota/archive-styleframes-01.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Frontal entre líneas de luz",
+              "en": "Front view between light trails"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/toyota/archive-styleframes-02.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Tres cuartos · perspectiva de pantalla",
+              "en": "Three-quarter view · screen perspective"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/toyota/archive-styleframes-03.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Perfil del auto",
+              "en": "Side view of the car"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/toyota/archive-styleframes-04.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Composición de la flota",
+              "en": "Fleet composition"
+            }
+          },
           {
             "type": "image",
             "src": "/assets/casework/toyota/toyota-00.jpg",
@@ -129,7 +250,30 @@
             }
           }
         ],
-        "media": []
+        "media": [
+          {
+            "type": "video",
+            "src": "/assets/casework/pandora/archive-motion-02.mp4",
+            "poster": "/assets/casework/pandora/archive-motion-02.webp",
+            "w": 960,
+            "h": 540,
+            "caption": {
+              "es": "Animatic de la pileta · recorrido de cámara",
+              "en": "Pool animatic · camera movement"
+            }
+          },
+          {
+            "type": "video",
+            "src": "/assets/casework/pandora/archive-motion-03.mp4",
+            "poster": "/assets/casework/pandora/archive-motion-03.webp",
+            "w": 960,
+            "h": 1706,
+            "caption": {
+              "es": "Detrás de cámara · registro en Río",
+              "en": "Behind the scenes · footage in Rio"
+            }
+          }
+        ]
       }
     },
     "creepshow": {
@@ -186,6 +330,616 @@
             "caption": {
               "es": "Portada de Mad World · arte original",
               "en": "Mad World cover · original artwork"
+            }
+          }
+        ]
+      },
+      "styleframes": {
+        "intro": {
+          "es": "Una composición de portada temprana y estudios de detalle del universo gráfico de Mad World.",
+          "en": "An early cover composition and close-up studies from the visual world of Mad World."
+        },
+        "media": [
+          {
+            "type": "image",
+            "src": "/assets/casework/saint-bodhi/archive-styleframes-01.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Primera composición de portada",
+              "en": "Early cover composition"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/saint-bodhi/archive-styleframes-02.webp",
+            "w": 1050,
+            "h": 1050,
+            "caption": {
+              "es": "Desarrollo de portada · detalle 1",
+              "en": "Cover development · detail 1"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/saint-bodhi/archive-styleframes-03.webp",
+            "w": 1050,
+            "h": 1050,
+            "caption": {
+              "es": "Desarrollo de portada · detalle 2",
+              "en": "Cover development · detail 2"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/saint-bodhi/archive-styleframes-04.webp",
+            "w": 1050,
+            "h": 1050,
+            "caption": {
+              "es": "Desarrollo de portada · detalle 3",
+              "en": "Cover development · detail 3"
+            }
+          }
+        ]
+      }
+    },
+    "lamicell-v22": {
+      "styleframes": {
+        "intro": {
+          "es": "Pruebas de luz y material sobre la protección ecuestre V22.",
+          "en": "Lighting and material studies for the V22 horse boot."
+        },
+        "media": [
+          {
+            "type": "image",
+            "src": "/assets/casework/lamicell-v22/archive-styleframes-01.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Primera exploración de luz",
+              "en": "First lighting exploration"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/lamicell-v22/archive-styleframes-02.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Detalle de forma y reflejos",
+              "en": "Form and reflection detail"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/lamicell-v22/archive-styleframes-03.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Construcción del volumen",
+              "en": "Building the volume"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/lamicell-v22/archive-styleframes-04.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Contraste y materialidad",
+              "en": "Contrast and materials"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/lamicell-v22/archive-styleframes-05.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Detalle del cierre y la silueta",
+              "en": "Fastening and silhouette detail"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/lamicell-v22/archive-styleframes-06.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Luz final de producto",
+              "en": "Final product lighting"
+            }
+          }
+        ]
+      },
+      "process": {
+        "intro": {
+          "es": "El animatic fija los movimientos de cámara. Los cortes muestran cómo se abren las capas del producto para explicar su construcción.",
+          "en": "The animatic sets the camera movement. The cutaways show how the layers open up to explain the boot’s construction."
+        },
+        "media": [
+          {
+            "type": "image",
+            "src": "/assets/casework/lamicell-v22/archive-process-01.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Corte técnico · capas",
+              "en": "Technical cutaway · layers"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/lamicell-v22/archive-process-02.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Separación de capas",
+              "en": "Layer separation"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/lamicell-v22/archive-process-03.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Prueba de superficie · neopreno",
+              "en": "Surface study · neoprene"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/lamicell-v22/archive-process-04.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Exploración de la forma",
+              "en": "Shape exploration"
+            }
+          },
+          {
+            "type": "video",
+            "src": "/assets/casework/lamicell-v22/archive-motion-01.mp4",
+            "poster": "/assets/casework/lamicell-v22/archive-motion-01.webp",
+            "w": 960,
+            "h": 540,
+            "caption": {
+              "es": "Animatic de V22 · cámara y montaje",
+              "en": "V22 animatic · camera and editing"
+            }
+          }
+        ]
+      }
+    },
+    "snapdragon-pro": {
+      "styleframes": {
+        "intro": {
+          "es": "Exploraciones de encuadre, tipografía y profundidad para la identidad de transmisión.",
+          "en": "Framing, typography and depth studies for the broadcast identity."
+        },
+        "media": [
+          {
+            "type": "image",
+            "src": "/assets/casework/snapdragon-pro/archive-styleframes-01.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Desarrollo broadcast · prueba 02",
+              "en": "Broadcast development · study 02"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/snapdragon-pro/archive-styleframes-02.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Desarrollo broadcast · prueba 03",
+              "en": "Broadcast development · study 03"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/snapdragon-pro/archive-styleframes-03.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Desarrollo broadcast · prueba 04",
+              "en": "Broadcast development · study 04"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/snapdragon-pro/archive-styleframes-04.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Desarrollo broadcast · prueba 05",
+              "en": "Broadcast development · study 05"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/snapdragon-pro/archive-styleframes-05.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Desarrollo broadcast · prueba 06",
+              "en": "Broadcast development · study 06"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/snapdragon-pro/archive-styleframes-06.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Desarrollo broadcast · prueba 07",
+              "en": "Broadcast development · study 07"
+            }
+          }
+        ]
+      },
+      "process": {
+        "intro": {
+          "es": "Renders de trabajo de los elementos 3D del paquete.",
+          "en": "Working renders of the package’s 3D elements."
+        },
+        "media": [
+          {
+            "type": "image",
+            "src": "/assets/casework/snapdragon-pro/archive-process-01.webp",
+            "w": 1050,
+            "h": 1050,
+            "caption": {
+              "es": "Pasada 3D · detalle de superficie",
+              "en": "3D pass · surface detail"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/snapdragon-pro/archive-process-02.webp",
+            "w": 1050,
+            "h": 1050,
+            "caption": {
+              "es": "Pasada 3D · variante de encuadre",
+              "en": "3D pass · framing variation"
+            }
+          }
+        ]
+      },
+      "pieces": {
+        "intro": {
+          "es": "Transiciones y gráficos de pantalla diseñados para la transmisión.",
+          "en": "Transitions and on-screen graphics designed for the broadcast."
+        },
+        "media": [
+          {
+            "type": "video",
+            "src": "/assets/casework/snapdragon-pro/archive-motion-05.mp4",
+            "poster": "/assets/casework/snapdragon-pro/archive-motion-05.webp",
+            "w": 960,
+            "h": 540,
+            "caption": {
+              "es": "Transición de transmisión 01",
+              "en": "Broadcast transition 01"
+            }
+          },
+          {
+            "type": "video",
+            "src": "/assets/casework/snapdragon-pro/archive-motion-06.mp4",
+            "poster": "/assets/casework/snapdragon-pro/archive-motion-06.webp",
+            "w": 960,
+            "h": 540,
+            "caption": {
+              "es": "Transición de transmisión 02",
+              "en": "Broadcast transition 02"
+            }
+          },
+          {
+            "type": "video",
+            "src": "/assets/casework/snapdragon-pro/archive-motion-07.mp4",
+            "poster": "/assets/casework/snapdragon-pro/archive-motion-07.webp",
+            "w": 960,
+            "h": 540,
+            "caption": {
+              "es": "Zócalo animado · composición",
+              "en": "Animated lower third · composition"
+            }
+          }
+        ]
+      }
+    },
+    "lamicell": {
+      "styleframes": {
+        "intro": {
+          "es": "Exploraciones para EnviroGreen, del bambú a la transformación de la materia.",
+          "en": "EnviroGreen studies, from bamboo to material transformation."
+        },
+        "media": [
+          {
+            "type": "image",
+            "src": "/assets/casework/lamicell/archive-styleframes-01.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Desarrollo visual · plano 02",
+              "en": "Visual development · shot 02"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/lamicell/archive-styleframes-02.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Desarrollo visual · plano 03",
+              "en": "Visual development · shot 03"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/lamicell/archive-styleframes-03.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Desarrollo visual · plano 05",
+              "en": "Visual development · shot 05"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/lamicell/archive-styleframes-04.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Desarrollo visual · plano 08",
+              "en": "Visual development · shot 08"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/lamicell/archive-styleframes-05.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Desarrollo visual · plano 13",
+              "en": "Visual development · shot 13"
+            }
+          }
+        ]
+      }
+    },
+    "f1-2022": {
+      "pieces": {
+        "intro": {
+          "es": "Láminas de aplicación de la identidad en los formatos de pantalla y transmisión.",
+          "en": "Application boards for screen and broadcast formats."
+        },
+        "media": [
+          {
+            "type": "image",
+            "src": "/assets/casework/f1-2022/archive-pieces-01.webp",
+            "w": 1257,
+            "h": 738,
+            "caption": {
+              "es": "Lámina de aplicación 01",
+              "en": "Application board 01"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/f1-2022/archive-pieces-02.webp",
+            "w": 1257,
+            "h": 835,
+            "caption": {
+              "es": "Lámina de aplicación 02",
+              "en": "Application board 02"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/f1-2022/archive-pieces-03.webp",
+            "w": 1460,
+            "h": 806,
+            "caption": {
+              "es": "Lámina de aplicación 03",
+              "en": "Application board 03"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/f1-2022/archive-pieces-04.webp",
+            "w": 1460,
+            "h": 571,
+            "caption": {
+              "es": "Lámina de aplicación 04",
+              "en": "Application board 04"
+            }
+          }
+        ]
+      }
+    },
+    "cctv-esports": {
+      "process": {
+        "intro": {
+          "es": "Pruebas de producción con variaciones de iluminación y entorno.",
+          "en": "Production studies with lighting and environment variations."
+        },
+        "media": [
+          {
+            "type": "image",
+            "src": "/assets/casework/cctv-esports/archive-process-01.webp",
+            "w": 1280,
+            "h": 720,
+            "caption": {
+              "es": "Prueba de render 04",
+              "en": "Render study 04"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/cctv-esports/archive-process-02.webp",
+            "w": 1280,
+            "h": 720,
+            "caption": {
+              "es": "Prueba de render 06",
+              "en": "Render study 06"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/cctv-esports/archive-process-03.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Render del entorno",
+              "en": "Environment render"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/cctv-esports/archive-process-04.webp",
+            "w": 1460,
+            "h": 821,
+            "caption": {
+              "es": "Túnel · estudio de iluminación",
+              "en": "Tunnel · lighting study"
+            }
+          }
+        ]
+      }
+    },
+    "miranda": {
+      "process": {
+        "intro": {
+          "es": "Renders de producción del Hotel Miranda! para los visuales de «Uno los dos». Cada ambiente se trabajó como una escena independiente.",
+          "en": "Production renders from Hotel Miranda! for the “Uno los dos” visuals. Each room was built as its own scene."
+        },
+        "media": [
+          {
+            "type": "image",
+            "src": "/assets/casework/miranda/archive-process-01.webp",
+            "w": 700,
+            "h": 1050,
+            "caption": {
+              "es": "Fachada del Hotel Miranda!",
+              "en": "Hotel Miranda! exterior"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/miranda/archive-process-02.webp",
+            "w": 700,
+            "h": 1050,
+            "caption": {
+              "es": "Lobby · escena animada",
+              "en": "Lobby · animated scene"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/miranda/archive-process-03.webp",
+            "w": 700,
+            "h": 1050,
+            "caption": {
+              "es": "Desayunador · escena de producción",
+              "en": "Breakfast room · production scene"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/miranda/archive-process-04.webp",
+            "w": 700,
+            "h": 1050,
+            "caption": {
+              "es": "Gimnasio · escena de producción",
+              "en": "Gym · production scene"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/miranda/archive-process-05.webp",
+            "w": 700,
+            "h": 1050,
+            "caption": {
+              "es": "Lavandería · escena de producción",
+              "en": "Laundry · production scene"
+            }
+          }
+        ]
+      }
+    },
+    "inegi": {
+      "process": {
+        "intro": {
+          "es": "La primera pasada de animación permite seguir el montaje y los movimientos de cámara. Después, los renders de trabajo muestran cómo se definieron las superficies de la ciudad.",
+          "en": "The first animation pass shows the edit and camera movement. The working renders then show how the city’s surfaces were defined."
+        },
+        "media": [
+          {
+            "type": "video",
+            "src": "/assets/casework/inegi/archive-motion-04.mp4",
+            "poster": "/assets/casework/inegi/archive-motion-04.webp",
+            "w": 960,
+            "h": 540,
+            "caption": {
+              "es": "Primera pasada de animación · montaje y volúmenes",
+              "en": "First animation pass · edit and volumes"
+            }
+          }
+        ]
+      }
+    },
+    "sofasummit": {
+      "process": {
+        "intro": {
+          "es": "Dos pruebas de cámara de una misma escena para ver cómo cambia la lectura del espacio.",
+          "en": "Two camera studies of the same scene show how the space reads from different viewpoints."
+        },
+        "media": [
+          {
+            "type": "video",
+            "src": "/assets/casework/sofasummit/archive-motion-08.mp4",
+            "poster": "/assets/casework/sofasummit/archive-motion-08.webp",
+            "w": 960,
+            "h": 686,
+            "caption": {
+              "es": "Prueba de cámara · primer acercamiento",
+              "en": "Camera study · first close-up"
+            }
+          },
+          {
+            "type": "video",
+            "src": "/assets/casework/sofasummit/archive-motion-09.mp4",
+            "poster": "/assets/casework/sofasummit/archive-motion-09.webp",
+            "w": 960,
+            "h": 686,
+            "caption": {
+              "es": "Prueba de cámara · toma alternativa",
+              "en": "Camera study · alternative shot"
+            }
+          }
+        ]
+      }
+    },
+    "portsaid": {
+      "process": {
+        "intro": {
+          "es": "Prueba de simulación que explora cómo se arma el logo en movimiento.",
+          "en": "A simulation study exploring how the logo assembles in motion."
+        },
+        "media": [
+          {
+            "type": "video",
+            "src": "/assets/casework/portsaid/archive-motion-10.mp4",
+            "poster": "/assets/casework/portsaid/archive-motion-10.webp",
+            "w": 960,
+            "h": 540,
+            "caption": {
+              "es": "Prueba de simulación del logo",
+              "en": "Logo simulation study"
             }
           }
         ]

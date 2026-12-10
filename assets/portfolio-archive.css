@@ -67,10 +67,9 @@
 .portfolio-brand img {
   display: block;
   width: auto;
-  max-width: min(100%, 130px);
+  max-width: min(100%, 139px);
   max-height: 48px;
   height: auto;
-  filter: brightness(0) invert(1);
 }
 .portfolio-brand img[hidden] { display: none; }
 @media (max-width: 540px) {

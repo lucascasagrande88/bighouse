@@ -1,7 +1,7 @@
 import {readFileSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
-import {editCasePage} from './portfolio_case.mjs';
+import {editCasePage, editMirandaPage} from './portfolio_case.mjs';
 
 const copy = {
   es: {
@@ -43,12 +43,12 @@ function link(url, text) {
 
 function carousel(brands, marks, lang) {
   const t = copy[lang];
-  const cards = brands.map(brand => {
-    const mark = marks[brand.name];
-    const content = mark
-      ? imageTag({src:mark}, brand.name) + '<span data-brand-fallback hidden>' + escapeHtml(brand.name) + '</span>'
-      : '<span>' + escapeHtml(brand.name) + '</span>';
-    return '<li class="portfolio-brand"><a href="' + escapeHtml(localize(brand.path, lang)) + '" aria-label="' + escapeHtml(brand.name) + '">' + content + '</a></li>';
+  const routes = new Map(brands.map(brand => [brand.name, brand.path]));
+  const cards = Object.entries(marks).map(([name, mark]) => {
+    if (!routes.has(name)) throw new Error('Missing project link for ' + name);
+    const label = escapeHtml(name);
+    const content = imageTag(mark, name) + '<span data-brand-fallback hidden>' + label + '</span>';
+    return '<li class="portfolio-brand"><a href="' + escapeHtml(localize(routes.get(name), lang)) + '" aria-label="' + label + '">' + content + '</a></li>';
   });
   return '<section class="portfolio-brands shell" id="marcas" aria-labelledby="portfolio-brands-title" data-brand-reel>\n' +
     '<div class="portfolio-brands-head"><div><h2 id="portfolio-brands-title">' + t.brands + '</h2><p>' + t.brandNote + '</p></div>' +
@@ -139,9 +139,9 @@ function replaceRequired(html, pattern, replacement) {
 function addAssets(html, isCase = false) {
   html = html.replace(/<link rel="stylesheet" href="\/assets\/(?:portfolio-archive|portfolio-case)\.css\?v=\d+">|<script src="\/assets\/portfolio-archive\.js\?v=\d+" defer><\/script>/g, '');
   return replaceRequired(html, /<\/head>/,
-    '<link rel="stylesheet" href="/assets/portfolio-archive.css?v=3">' +
-    (isCase ? '<link rel="stylesheet" href="/assets/portfolio-case.css?v=1">' : '') +
-    '<script src="/assets/portfolio-archive.js?v=2" defer></script></head>'
+    '<link rel="stylesheet" href="/assets/portfolio-archive.css?v=4">' +
+    (isCase ? '<link rel="stylesheet" href="/assets/portfolio-case.css?v=2">' : '') +
+    '<script src="/assets/portfolio-archive.js?v=3" defer></script></head>'
   );
 }
 
@@ -180,10 +180,16 @@ export function renderPages(pages, data, editorial) {
     }
     rendered[workPath] = addAssets(work);
 
+
+    const wowPath = prefix + 'wow-moments/index.html';
+    if (pages[wowPath] && editorial.cases.miranda?.process) {
+      rendered[wowPath] = addAssets(editMirandaPage(pages[wowPath], lang, editorial.cases.miranda.process), true);
+    }
     for (const slug of data.priority) {
       const path = prefix + 'work/' + slug + '/index.html';
       const project = archivedCases.get(slug);
       let html = pages[path];
+      if (!html) continue;
       if (project && !html.includes('class="portfolio-case-archive"') && !html.includes('class="section shell portfolio-case-archive"')) {
         html = replaceRequired(html, /<nav class="case-pager/, match => caseArchive(project, lang) + '\n' + match);
       }
@@ -200,7 +206,8 @@ export function writePortfolioPages(root = fileURLToPath(new URL('../', import.m
   editorial.titles = Object.fromEntries(['es', 'en'].map(lang => [lang,
     Object.fromEntries(json(lang === 'es' ? 'projects.json' : 'projects.en.json').map(p => [p.slug, p.title]))
   ]));
-  const paths = ['index.html', 'work/index.html', 'en/index.html', 'en/work/index.html'];
+  const paths = ['index.html', 'work/index.html', 'en/index.html', 'en/work/index.html',
+    'wow-moments/index.html', 'en/wow-moments/index.html'];
   for (const slug of data.priority) paths.push('work/' + slug + '/index.html', 'en/work/' + slug + '/index.html');
   const pages = Object.fromEntries(paths.map(path => [path, readFileSync(resolve(root, path), 'utf8')]));
   for (const [path, html] of Object.entries(renderPages(pages, data, editorial))) {

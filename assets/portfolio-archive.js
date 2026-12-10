@@ -57,7 +57,7 @@ for (const reel of document.querySelectorAll('[data-brand-reel]')) {
     const manual = pressed || now < manualUntil;
     if (!manual && length > track.clientWidth) {
       const target = paused || hovering || focused ? 0 : 31;
-      speed += (target - speed) * (1 - Math.exp(-(target ? 2.7 : 9.5) * dt));
+      speed += (target - speed) * (1 - Math.exp(-(target ? 2.7 : 5.8) * dt));
       if (speed < .06 && target === 0) speed = 0;
       x += speed * dt;
       if (x >= length && (speed > 0 || (!focused && !hovering))) x %= length;

@@ -132,3 +132,13 @@ export function editCasePage(html, slug, lang, editorial, rank) {
   return html.slice(0,head.index) + casePage + html.slice(pager.index + pager[0].length);
 }
 
+
+export function editMirandaPage(html, lang, process) {
+  const article = /(<article class="show show-miranda" id="miranda"[^>]*>[\s\S]*?)(<\/article>)/;
+  const prior = /<section class="casework-wow" id="miranda-process"[^>]*>[\s\S]*?<\/section>/;
+  if (!article.test(html)) throw new Error('Miranda case markup changed');
+  const expanded = '<section class="casework-wow" id="miranda-process" aria-labelledby="miranda-process-title">' +
+    '<h4 id="miranda-process-title">' + language[lang].process + '</h4><p>' + escape(process.intro[lang]) +
+    '</p>' + gallery(process.media, lang, false) + '</section>';
+  return html.replace(article, (_, show, end) => show.replace(prior, '') + expanded + end);
+}

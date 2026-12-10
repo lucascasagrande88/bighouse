@@ -55,3 +55,14 @@
 .casework-storyboard h3 { font-size: clamp(19px, 2vw, 28px); line-height: 1.14; }
 .casework-storyboard p { margin-top: 6px; color: var(--muted); line-height: 1.5; }
 @media (max-width: 620px) { .casework-storyboard { grid-template-columns: minmax(0, 1fr); } }
+
+.casework-wow { margin-top: clamp(28px, 6vw, 64px); scroll-margin-top: 100px; }
+.casework-wow > h4 { margin: 0; font-size: clamp(25px, 4vw, 46px); line-height: 1.1; letter-spacing: -.045em; }
+.casework-wow > p { margin: 10px 0 20px; max-width: 62ch; }
+.casework-wow .casework-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 800px) {
+  .casework-wow .casework-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 550px) {
+  .casework-wow .casework-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
