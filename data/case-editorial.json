@@ -1,0 +1,195 @@
+{
+  "marks": {
+    "Toyota": "/assets/portfolio-marks/toyota.svg",
+    "Snapdragon": "/assets/portfolio-marks/snapdragon.svg",
+    "Starbucks": "/assets/portfolio-marks/starbucks.svg",
+    "Sony": "/assets/portfolio-marks/sony.svg",
+    "Coca-Cola": "/assets/portfolio-marks/cocacola.svg",
+    "CAT": "/assets/portfolio-marks/caterpillar.svg",
+    "Fórmula 1": "/assets/portfolio-marks/f1.svg",
+    "ESL": "/assets/portfolio-marks/eslgaming.svg",
+    "Gillette": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Gillette_logo.svg",
+    "CCTV": "https://upload.wikimedia.org/wikipedia/commons/d/d3/CCTVNewLogo.svg",
+    "MTV": "https://upload.wikimedia.org/wikipedia/commons/7/76/MTV_Logo.svg",
+    "Disney Channel": "https://upload.wikimedia.org/wikipedia/commons/6/6c/2014_Disney_Channel_logo.svg",
+    "Claro": "https://upload.wikimedia.org/wikipedia/commons/9/99/Logo_de_Claro.svg",
+    "La Roche-Posay": "https://upload.wikimedia.org/wikipedia/commons/4/47/La_Roche-Posay_%28brand%29.svg",
+    "Pampa Energía": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Pampa_energia_arg_logo.svg",
+    "STC": "https://upload.wikimedia.org/wikipedia/commons/e/e3/STC-01.svg",
+    "Disney XD": "https://upload.wikimedia.org/wikipedia/commons/2/28/2009_Disney_XD_logo.svg",
+    "History Channel": "https://upload.wikimedia.org/wikipedia/commons/1/1b/History_Channel_logo_%28old%29.svg",
+    "Tigo": "https://upload.wikimedia.org/wikipedia/commons/6/69/Logo_Tigo.svg",
+    "Comedy Central": "https://upload.wikimedia.org/wikipedia/commons/5/54/Comedy_Central.svg",
+    "Ogilvy": "https://upload.wikimedia.org/wikipedia/commons/8/83/Ogilvy-Logo.svg",
+    "Animax": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Animax_logo.svg",
+    "Pandora": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Pandora_logo_2025.svg",
+    "Pampers": "https://dezigma.com/files/logos/pampers/icon.svg"
+  },
+  "cases": {
+    "toyota": {
+      "styleframes": {
+        "intro": {
+          "es": "Pruebas de dirección de arte sobre el mockup de la pantalla LED. El punto de fuga se mantiene fijo: cambia la escala aparente del auto, desde la pista hasta su salida del marco.",
+          "en": "Art direction studies on the LED screen mockup. The vanishing point stays fixed as the car’s apparent scale changes, from the track to the edge of the frame."
+        },
+        "media": [
+          {
+            "type": "image",
+            "src": "/assets/casework/toyota/toyota-00.jpg",
+            "w": 1920,
+            "h": 1080,
+            "caption": {
+              "es": "Largada · posición de los autos sobre el pliegue",
+              "en": "Starting grid · car placement across the fold"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/toyota/toyota-140.jpg",
+            "w": 1920,
+            "h": 1080,
+            "caption": {
+              "es": "Pista · tres cuartos del GR Corolla",
+              "en": "Track · GR Corolla in three-quarter view"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/toyota/toyota-300.jpg",
+            "w": 1920,
+            "h": 1080,
+            "caption": {
+              "es": "Garaje · profundidad detrás del marco",
+              "en": "Garage · depth behind the frame"
+            }
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/toyota/toyota-450.jpg",
+            "w": 1920,
+            "h": 1080,
+            "caption": {
+              "es": "Garaje · la trompa cruza el límite inferior",
+              "en": "Garage · the front end crosses the lower edge"
+            }
+          }
+        ]
+      }
+    },
+    "pandora": {
+      "pieces": {
+        "media": [
+          {
+            "type": "image",
+            "src": "/assets/casework/pandora/pandora-key-art.jpg",
+            "w": 1920,
+            "h": 1080,
+            "caption": {
+              "es": "Key visual estático · Pandora in Rio",
+              "en": "Static key visual · Pandora in Rio"
+            },
+            "wide": true
+          }
+        ]
+      },
+      "process": {
+        "intro": {
+          "es": "El storyboard del opening organizó el cambio de escala en tres momentos.",
+          "en": "The opening film storyboard mapped the changes in scale across three beats."
+        },
+        "steps": [
+          {
+            "title": {
+              "es": "Del espacio a Río",
+              "en": "From space to Rio"
+            },
+            "description": {
+              "es": "Un charm en forma de globo gira y se convierte en el punto de partida del viaje de cámara hacia la ciudad.",
+              "en": "A spinning globe charm starts the camera journey into the city."
+            }
+          },
+          {
+            "title": {
+              "es": "Desfile en la costa",
+              "en": "Parade on the waterfront"
+            },
+            "description": {
+              "es": "El plano general ubica las tres carrozas. Los cortes acercan la cámara a la música, la concha y la corona.",
+              "en": "A wide shot establishes the three floats. Cuts bring the camera closer to the music note, the shell and the crown."
+            }
+          },
+          {
+            "title": {
+              "es": "Cierre nocturno",
+              "en": "Night finale"
+            },
+            "description": {
+              "es": "Las carrozas convergen en el pedestal. El collar se ilumina a medida que se incorpora cada charm.",
+              "en": "The floats converge at the pedestal. The necklace lights up as each charm joins it."
+            }
+          }
+        ],
+        "media": []
+      }
+    },
+    "creepshow": {
+      "process": {
+        "intro": {
+          "es": "Los ciclos se dibujaron pose a pose. Las hojas de sprites muestran cómo se resolvieron la anticipación, el salto y la caída antes de armar las escenas en pixel art.",
+          "en": "The cycles were drawn pose by pose. The sprite sheets show how anticipation, takeoff and landing were worked out before assembling the pixel-art scenes."
+        },
+        "media": [
+          {
+            "type": "image",
+            "src": "/assets/casework/creepshow/creepshow-sheet-2.png",
+            "w": 4988,
+            "h": 1728,
+            "caption": {
+              "es": "Hoja de animación · personaje con buzo azul",
+              "en": "Animation sheet · character in a blue hoodie"
+            },
+            "wide": true
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/creepshow/creepshow-sheet-4.png",
+            "w": 4988,
+            "h": 1728,
+            "caption": {
+              "es": "Hoja de animación · personaje con mochila",
+              "en": "Animation sheet · character with a backpack"
+            },
+            "wide": true
+          },
+          {
+            "type": "image",
+            "src": "/assets/casework/creepshow/creepshow-sheet-5.png",
+            "w": 4985,
+            "h": 1569,
+            "caption": {
+              "es": "Hoja de animación · personaje con buzo rojo",
+              "en": "Animation sheet · character in a red top"
+            },
+            "wide": true
+          }
+        ]
+      }
+    },
+    "saint-bodhi": {
+      "pieces": {
+        "media": [
+          {
+            "type": "image",
+            "src": "/assets/casework/saint-bodhi/saint-origin.jpg",
+            "w": 1280,
+            "h": 1280,
+            "caption": {
+              "es": "Portada de Mad World · arte original",
+              "en": "Mad World cover · original artwork"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

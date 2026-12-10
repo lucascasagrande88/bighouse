@@ -1,11 +1,12 @@
 import {readFileSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
+import {editCasePage} from './portfolio_case.mjs';
 
 const copy = {
   es: {
     brands: 'Marcas en el portfolio', brandNote: 'Proyectos realizados con estudios, agencias y equipos de producción.',
-    previous: 'Marcas anteriores', next: 'Marcas siguientes', archive: 'Archivo de Behance',
+    previous: 'Marcas anteriores', next: 'Marcas siguientes', pause: 'Pausar movimiento', resume: 'Reanudar movimiento', archive: 'Archivo de Behance',
     archiveIntro: 'Identidades de canal, publicidad y obra personal. Abrí cada proyecto para ver imágenes y films de la publicación original.',
     all: 'Ver todos los proyectos del archivo', original: 'Proyecto en Behance', fullCase: 'Ver el caso completo',
     film: 'Ver en Vimeo', gif: 'Ver GIF animado', visual: 'Imagen del proyecto', close: 'Cerrar', open: 'Abrir',
@@ -14,7 +15,7 @@ const copy = {
   },
   en: {
     brands: 'Brands in the portfolio', brandNote: 'Projects made with studios, agencies and production teams.',
-    previous: 'Previous brands', next: 'Next brands', archive: 'Behance archive',
+    previous: 'Previous brands', next: 'Next brands', pause: 'Pause motion', resume: 'Resume motion', archive: 'Behance archive',
     archiveIntro: 'Broadcast identities, advertising and personal work. Open a project to see images and films from its original publication.',
     all: 'See every project in the archive', original: 'Project on Behance', fullCase: 'View the full case study',
     film: 'Watch on Vimeo', gif: 'View animated GIF', visual: 'Project image', close: 'Close', open: 'Open',
@@ -40,18 +41,21 @@ function link(url, text) {
   return '<a href="' + escapeHtml(url) + '">' + escapeHtml(text) + ' <span aria-hidden="true">↗</span></a>';
 }
 
-function carousel(brands, lang) {
+function carousel(brands, marks, lang) {
   const t = copy[lang];
   const cards = brands.map(brand => {
-    const content = brand.logo
-      ? imageTag({src:brand.logo}, brand.name) + '<span data-brand-fallback hidden>' + escapeHtml(brand.name) + '</span>'
+    const mark = marks[brand.name];
+    const content = mark
+      ? imageTag({src:mark}, brand.name) + '<span data-brand-fallback hidden>' + escapeHtml(brand.name) + '</span>'
       : '<span>' + escapeHtml(brand.name) + '</span>';
     return '<li class="portfolio-brand"><a href="' + escapeHtml(localize(brand.path, lang)) + '" aria-label="' + escapeHtml(brand.name) + '">' + content + '</a></li>';
   });
   return '<section class="portfolio-brands shell" id="marcas" aria-labelledby="portfolio-brands-title" data-brand-reel>\n' +
     '<div class="portfolio-brands-head"><div><h2 id="portfolio-brands-title">' + t.brands + '</h2><p>' + t.brandNote + '</p></div>' +
     '<div class="portfolio-brand-controls" hidden><button type="button" data-brand-step="-1" aria-controls="portfolio-brand-track" aria-label="' + t.previous + '">←</button>' +
-    '<button type="button" data-brand-step="1" aria-controls="portfolio-brand-track" aria-label="' + t.next + '">→</button></div></div>\n' +
+    '<button type="button" data-brand-step="1" aria-controls="portfolio-brand-track" aria-label="' + t.next + '">→</button>' +
+    '<button type="button" data-brand-motion data-pause="' + t.pause + '" data-resume="' + t.resume +
+    '" aria-pressed="false" aria-label="' + t.pause + '">Ⅱ</button></div></div>\n' +
     '<ul id="portfolio-brand-track" class="portfolio-brand-track" aria-label="' + t.brands + '">' + cards.join('') + '</ul></section>';
 }
 
@@ -132,56 +136,74 @@ function replaceRequired(html, pattern, replacement) {
   return html.replace(pattern, replacement);
 }
 
-function addAssets(html) {
-  return replaceRequired(html, /<\/head>/, '<link rel="stylesheet" href="/assets/portfolio-archive.css?v=2"><script src="/assets/portfolio-archive.js?v=1" defer></script></head>');
+function addAssets(html, isCase = false) {
+  html = html.replace(/<link rel="stylesheet" href="\/assets\/(?:portfolio-archive|portfolio-case)\.css\?v=\d+">|<script src="\/assets\/portfolio-archive\.js\?v=\d+" defer><\/script>/g, '');
+  return replaceRequired(html, /<\/head>/,
+    '<link rel="stylesheet" href="/assets/portfolio-archive.css?v=3">' +
+    (isCase ? '<link rel="stylesheet" href="/assets/portfolio-case.css?v=1">' : '') +
+    '<script src="/assets/portfolio-archive.js?v=2" defer></script></head>'
+  );
 }
 
-function renderPages(pages, data) {
+const renderedReel = /<section class="portfolio-brands shell"[^>]*>[\s\S]*?<\/section>/;
+
+export function renderPages(pages, data, editorial) {
   const rendered = {};
+  const archivedCases = new Map(data.projects.filter(item => item.case).map(item => [item.case, item]));
   for (const lang of ['es','en']) {
     const prefix = lang === 'es' ? '' : 'en/';
     const homePath = prefix + 'index.html';
     const workPath = prefix + 'work/index.html';
     const ordered = tiles(pages[workPath], data.priority);
-    const brandStrip = carousel(data.brands, lang);
+    const brandStrip = carousel(data.brands, editorial.marks, lang);
     const t = copy[lang];
-    rendered[homePath] = addAssets(replaceRequired(pages[homePath],
+    let home = replaceRequired(pages[homePath],
       /(<div class="work-grid">)[\s\S]*?(<\/div><div class="section-end">)/,
       (_, start, end) => start + ordered.slice(0, 6).join('\n') + end
-    )).replace(/(<section class="section shell paper" id="artworks">|<section[^>]+id="artworks")/, match => brandStrip + '\n' + match);
-    if (!rendered[homePath].includes('data-brand-reel')) throw new Error('Missing home carousel placement');
+    );
+    home = renderedReel.test(home) ? home.replace(renderedReel, () => brandStrip) :
+      replaceRequired(home, /(<section class="section shell paper" id="artworks">|<section[^>]+id="artworks")/,
+        match => brandStrip + '\n' + match);
+    rendered[homePath] = addAssets(home);
 
     let work = replaceRequired(pages[workPath],
       /(<section class="all-grid shell" id="project-grid"[^>]*>)[\s\S]*?(<\/section>)/,
       (_, start, end) => start + ordered.join('\n') + end
     );
-    work = replaceRequired(work, /(<header class="gallery-head shell">[\s\S]+?)(<\/header>)/,
-      (_, header, end) => header + '<div class="actions"><a class="btn" href="#archivo-behance">' + t.browse + '</a></div>' + end
-    );
-    rendered[workPath] = addAssets(replaceRequired(work, /<\/main>/, () =>
-      '\n' + brandStrip + '\n' + archiveSection(data.projects, lang) + '\n</main>'
-    ));
+    if (renderedReel.test(work)) {
+      work = work.replace(renderedReel, () => brandStrip);
+    } else {
+      work = replaceRequired(work, /(<header class="gallery-head shell">[\s\S]+?)(<\/header>)/,
+        (_, header, end) => header + '<div class="actions"><a class="btn" href="#archivo-behance">' + t.browse + '</a></div>' + end
+      );
+      work = replaceRequired(work, /<\/main>/, () => '\n' + brandStrip + '\n' + archiveSection(data.projects, lang) + '\n</main>');
+    }
+    rendered[workPath] = addAssets(work);
 
-    for (const project of data.projects.filter(item => item.case)) {
-      const path = prefix + 'work/' + project.case + '/index.html';
-      let html = replaceRequired(pages[path], /<nav class="case-pager/, match => caseArchive(project, lang) + '\n' + match);
-      const anchor = '<a href="#material-behance">' + t.caseNav + ' <span aria-hidden="true">↘</span></a>';
-      html = replaceRequired(html, /(<nav class="case-anchors shell"[^>]*>[\s\S]*?)(<\/nav>)/,
-        (_, nav, end) => nav + anchor + end);
-      rendered[path] = addAssets(html);
+    for (const slug of data.priority) {
+      const path = prefix + 'work/' + slug + '/index.html';
+      const project = archivedCases.get(slug);
+      let html = pages[path];
+      if (project && !html.includes('class="portfolio-case-archive"') && !html.includes('class="section shell portfolio-case-archive"')) {
+        html = replaceRequired(html, /<nav class="case-pager/, match => caseArchive(project, lang) + '\n' + match);
+      }
+      rendered[path] = addAssets(editCasePage(html, slug, lang, editorial, data.priority), true);
     }
   }
   return rendered;
 }
 
 export function writePortfolioPages(root = fileURLToPath(new URL('../', import.meta.url))) {
-  const data = JSON.parse(readFileSync(resolve(root, 'data/portfolio-archive.json'), 'utf8'));
+  const json = path => JSON.parse(readFileSync(resolve(root, 'data', path), 'utf8'));
+  const data = json('portfolio-archive.json');
+  const editorial = json('case-editorial.json');
+  editorial.titles = Object.fromEntries(['es', 'en'].map(lang => [lang,
+    Object.fromEntries(json(lang === 'es' ? 'projects.json' : 'projects.en.json').map(p => [p.slug, p.title]))
+  ]));
   const paths = ['index.html', 'work/index.html', 'en/index.html', 'en/work/index.html'];
-  for (const project of data.projects.filter(project => project.case)) {
-    paths.push('work/' + project.case + '/index.html', 'en/work/' + project.case + '/index.html');
-  }
+  for (const slug of data.priority) paths.push('work/' + slug + '/index.html', 'en/work/' + slug + '/index.html');
   const pages = Object.fromEntries(paths.map(path => [path, readFileSync(resolve(root, path), 'utf8')]));
-  for (const [path, html] of Object.entries(renderPages(pages, data))) {
+  for (const [path, html] of Object.entries(renderPages(pages, data, editorial))) {
     writeFileSync(resolve(root, path), html, 'utf8');
   }
 }

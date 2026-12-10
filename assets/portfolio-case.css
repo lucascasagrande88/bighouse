@@ -1,0 +1,57 @@
+#case-film, .casework-chapter, #material-behance { scroll-margin-top: 100px; }
+.casework-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 25px;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.casework-nav a { font-size: 13px; }
+.casework-nav a span { color: var(--lime); margin-inline-start: 4px; }
+.casework-nav a:focus-visible, .casework-item a:focus-visible, .casework-item button:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 4px;
+}
+.casework-chapter { padding-block: clamp(42px, 7.2vw, 100px); }
+.casework-chapter + .casework-chapter { border-top: 1px solid var(--rule); }
+.casework-heading { margin-bottom: clamp(20px, 3vw, 38px); }
+.casework-heading h2 {
+  font-size: clamp(36px, 6.8vw, 96px);
+  letter-spacing: -.065em;
+  line-height: .98;
+}
+.casework-heading p { max-width: 66ch; margin-top: 14px; color: var(--muted, #b5b5b5); }
+.casework-curated + .case-section, .casework-chapter .case-section + .case-section { margin-top: clamp(32px, 6vw, 82px); }
+.casework-chapter .case-section { padding-block: 0; border-top: 0; }
+.casework-chapter .case-section h3 { font-size: clamp(22px, 3.9vw, 51px); line-height: 1.03; letter-spacing: -.045em; }
+.casework-grid, .casework-films {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(14px, 2.2vw, 32px);
+}
+.casework-films:not(:first-child) { margin-top: clamp(20px, 3vw, 32px); }
+.casework-item { margin: 0; min-width: 0; }
+.casework-item img, .casework-item video { display: block; width: 100%; height: auto; }
+.casework-item img { max-height: 75vh; object-fit: contain; }
+.casework-item a, .casework-item .art-button { display: block; width: 100%; overflow: hidden; }
+.casework-item video { background: #0a0a0a; }
+.casework-item figcaption { margin-top: 8px; color: var(--muted, #b5b5b5); font-size: 13px; line-height: 1.35; }
+.casework-films .casework-item:only-child { grid-column: 1/-1; }
+.casework-archive { margin-block: 22px 40px; border-top: 1px solid var(--rule); }
+.casework-archive > summary { padding-block: 18px; cursor: pointer; }
+.casework-archive > .portfolio-case-archive { width: auto; padding-block: 20px 40px; }
+.casework-archive > .portfolio-case-archive .section-top h3 { font-size: clamp(26px, 4vw, 50px); }
+@media (max-width: 620px) {
+  .casework-grid, .casework-films { grid-template-columns: minmax(0,1fr); }
+  .casework-nav { gap: 6px 16px; }
+  .casework-nav a { padding-block: 6px; }
+}
+
+.casework-wide { grid-column: 1/-1; }
+.casework-storyboard { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 32px); list-style: none; padding: 0; margin: 0; }
+.casework-storyboard li { border-top: 1px solid var(--rule); padding-block: 16px; }
+.casework-storyboard h3 { font-size: clamp(19px, 2vw, 28px); line-height: 1.14; }
+.casework-storyboard p { margin-top: 6px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 620px) { .casework-storyboard { grid-template-columns: minmax(0, 1fr); } }
