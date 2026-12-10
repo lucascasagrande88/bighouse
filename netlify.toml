@@ -89,7 +89,7 @@
 
 [[redirects]]
   from = "/work/ojs-glove/*"
-  to = "/work/claro-reel/#ojs-glove"
+  to = "/work/saint-bodhi/#ojs-glove"
   status = 301
 
 [[redirects]]
@@ -109,7 +109,7 @@
 
 [[redirects]]
   from = "/en/work/ojs-glove/*"
-  to = "/en/work/claro-reel/#ojs-glove"
+  to = "/en/work/saint-bodhi/#ojs-glove"
   status = 301
 
 [[redirects]]

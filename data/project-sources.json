@@ -177,7 +177,17 @@
       "verified_title": "Saint Bodhi - Mad World - Songs/Planets",
       "author": "Lucas Casagrande",
       "credits": "",
-      "basis": "Public Vimeo metadata and visually inspected public poster. Descriptive prose is editorial observation; no additional production credits inferred."
+      "basis": "Public Vimeo metadata and visually inspected public poster. Descriptive prose is editorial observation; no additional production credits inferred.",
+      "clips": [
+        {
+          "slug": "ojs-glove",
+          "source_url": "https://vimeo.com/599807189",
+          "metadata_url": "https://vimeo.com/api/v2/video/599807189.json",
+          "verified_title": "TRANSITION - OJS GLOVE",
+          "author": "Lucas Casagrande",
+          "basis": "Exact title in public author profile and public poster. No credits inferred. Attribution to Saint Bodhi confirmed by Lucas Casagrande."
+        }
+      ]
     },
     {
       "slug": "f1-2019",
@@ -299,14 +309,6 @@
           "author": "Lucas Casagrande",
           "credits": "",
           "basis": "Public author profile, exact Vimeo title and visually inspected public poster. New prose is editorial description of observed imagery; no additional production credits or project dates inferred."
-        },
-        {
-          "slug": "ojs-glove",
-          "source_url": "https://vimeo.com/599807189",
-          "metadata_url": "https://vimeo.com/api/v2/video/599807189.json",
-          "verified_title": "TRANSITION - OJS GLOVE",
-          "author": "Lucas Casagrande",
-          "basis": "Exact title in public author profile and public poster. No credits inferred."
         }
       ]
     }

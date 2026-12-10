@@ -331,6 +331,18 @@
               "es": "Portada de Mad World · arte original",
               "en": "Mad World cover · original artwork"
             }
+          },
+          {
+            "type": "video",
+            "id": "ojs-glove",
+            "src": "/assets/videos/599807189.mp4",
+            "poster": "/assets/projects/hd/ojs-glove.webp",
+            "w": 1280,
+            "h": 720,
+            "caption": {
+              "es": "OJS / Glove · Transición",
+              "en": "OJS / Glove · Transition"
+            }
           }
         ]
       },
@@ -1054,18 +1066,6 @@
             "caption": {
               "es": "Supermarket",
               "en": "Supermarket"
-            }
-          },
-          {
-            "type": "video",
-            "id": "ojs-glove",
-            "src": "/assets/videos/599807189.mp4",
-            "poster": "/assets/projects/hd/ojs-glove.webp",
-            "w": 1280,
-            "h": 720,
-            "caption": {
-              "es": "OJS / Glove",
-              "en": "OJS / Glove"
             }
           }
         ]
