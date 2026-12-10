@@ -73,6 +73,46 @@
   to = "/en/work/claro-reel/"
   status = 301
 [[redirects]]
+  from = "/work/claro-cgi/*"
+  to = "/work/claro-reel/#orco-grito"
+  status = 301
+
+[[redirects]]
+  from = "/work/rubber/*"
+  to = "/work/claro-reel/#rubber"
+  status = 301
+
+[[redirects]]
+  from = "/work/supermarket/*"
+  to = "/work/claro-reel/#supermarket"
+  status = 301
+
+[[redirects]]
+  from = "/work/ojs-glove/*"
+  to = "/work/claro-reel/#ojs-glove"
+  status = 301
+
+[[redirects]]
+  from = "/en/work/claro-cgi/*"
+  to = "/en/work/claro-reel/#orco-grito"
+  status = 301
+
+[[redirects]]
+  from = "/en/work/rubber/*"
+  to = "/en/work/claro-reel/#rubber"
+  status = 301
+
+[[redirects]]
+  from = "/en/work/supermarket/*"
+  to = "/en/work/claro-reel/#supermarket"
+  status = 301
+
+[[redirects]]
+  from = "/en/work/ojs-glove/*"
+  to = "/en/work/claro-reel/#ojs-glove"
+  status = 301
+
+[[redirects]]
   from = "/en/*"
   to = "/en/404.html"
   status = 404

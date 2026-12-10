@@ -57,15 +57,6 @@
       "basis": "Public Vimeo metadata and visually inspected public poster. Descriptive prose is editorial observation; no additional production credits inferred."
     },
     {
-      "slug": "claro-cgi",
-      "source_url": "https://vimeo.com/729842986",
-      "metadata_url": "https://vimeo.com/api/v2/video/729842986.json",
-      "verified_title": "Claro - Orc",
-      "author": "Lucas Casagrande",
-      "credits": "",
-      "basis": "Public Vimeo metadata and visually inspected public poster. Descriptive prose is editorial observation; no additional production credits inferred."
-    },
-    {
       "slug": "gillette-j20",
       "source_url": "https://vimeo.com/436009842",
       "metadata_url": "https://vimeo.com/api/v2/video/436009842.json",
@@ -239,24 +230,6 @@
       "basis": "Public author profile, exact Vimeo title and visually inspected public poster. New prose is editorial description of observed imagery; no additional production credits or project dates inferred."
     },
     {
-      "slug": "rubber",
-      "source_url": "https://vimeo.com/831222839",
-      "metadata_url": "https://vimeo.com/api/v2/video/831222839.json",
-      "verified_title": "RUBBER",
-      "author": "Lucas Casagrande",
-      "credits": "",
-      "basis": "Public author profile, exact Vimeo title and visually inspected public poster. New prose is editorial description of observed imagery; no additional production credits or project dates inferred."
-    },
-    {
-      "slug": "supermarket",
-      "source_url": "https://vimeo.com/831219127",
-      "metadata_url": "https://vimeo.com/api/v2/video/831219127.json",
-      "verified_title": "SUPERMARKET",
-      "author": "Lucas Casagrande",
-      "credits": "",
-      "basis": "Public author profile, exact Vimeo title and visually inspected public poster. New prose is editorial description of observed imagery; no additional production credits or project dates inferred."
-    },
-    {
       "slug": "toyota-tvc",
       "source_url": "https://vimeo.com/833759639",
       "metadata_url": "https://vimeo.com/api/v2/video/833759639.json",
@@ -286,20 +259,56 @@
       "source_url": "/assets/projects/f1-2019.webp"
     },
     {
-      "slug": "ojs-glove",
-      "source_url": "https://vimeo.com/599807189",
-      "metadata_url": "https://vimeo.com/api/v2/video/599807189.json",
-      "verified_title": "TRANSITION - OJS GLOVE",
-      "author": "Lucas Casagrande",
-      "basis": "Exact title in public author profile and public poster. No credits inferred."
-    },
-    {
       "slug": "viva-carriage",
       "source_url": "https://vimeo.com/490257038",
       "metadata_url": "https://vimeo.com/api/v2/video/490257038.json",
       "verified_title": "VIVA CARRIAGE",
       "author": "Lucas Casagrande",
       "basis": "Exact title in public author profile and public poster. No credits inferred."
+    },
+    {
+      "slug": "claro-reel",
+      "source_url": "https://vimeo.com/832067590",
+      "verified_title": "REEL CLARO",
+      "author": "Lucas Casagrande",
+      "basis": "Claro attribution confirmed by Lucas Casagrande. Individual films are from his published work and original Claro video archive.",
+      "clips": [
+        {
+          "slug": "claro-cgi",
+          "source_url": "https://vimeo.com/729842986",
+          "metadata_url": "https://vimeo.com/api/v2/video/729842986.json",
+          "verified_title": "Claro - Orc",
+          "author": "Lucas Casagrande",
+          "credits": "",
+          "basis": "Public Vimeo metadata and visually inspected public poster. Descriptive prose is editorial observation; no additional production credits inferred."
+        },
+        {
+          "slug": "rubber",
+          "source_url": "https://vimeo.com/831222839",
+          "metadata_url": "https://vimeo.com/api/v2/video/831222839.json",
+          "verified_title": "RUBBER",
+          "author": "Lucas Casagrande",
+          "credits": "",
+          "basis": "Public author profile, exact Vimeo title and visually inspected public poster. New prose is editorial description of observed imagery; no additional production credits or project dates inferred."
+        },
+        {
+          "slug": "supermarket",
+          "source_url": "https://vimeo.com/831219127",
+          "metadata_url": "https://vimeo.com/api/v2/video/831219127.json",
+          "verified_title": "SUPERMARKET",
+          "author": "Lucas Casagrande",
+          "credits": "",
+          "basis": "Public author profile, exact Vimeo title and visually inspected public poster. New prose is editorial description of observed imagery; no additional production credits or project dates inferred."
+        },
+        {
+          "slug": "ojs-glove",
+          "source_url": "https://vimeo.com/599807189",
+          "metadata_url": "https://vimeo.com/api/v2/video/599807189.json",
+          "verified_title": "TRANSITION - OJS GLOVE",
+          "author": "Lucas Casagrande",
+          "basis": "Exact title in public author profile and public poster. No credits inferred."
+        }
+      ]
     }
   ]
 }

@@ -12,7 +12,7 @@
     "noorus-fill",
     "cctv-esports",
     "caterpillar",
-    "claro-cgi",
+    "claro-reel",
     "f1-2022",
     "viva-fiber",
     "viva-network",
@@ -25,10 +25,6 @@
     "inegi",
     "sofasummit",
     "toyota-tvc",
-    "claro-reel",
-    "rubber",
-    "supermarket",
-    "ojs-glove",
     "reel-2026"
   ],
   "projects": [
@@ -3280,7 +3276,7 @@
     },
     {
       "name": "Claro",
-      "path": "/work/claro-cgi/",
+      "path": "/work/claro-reel/",
       "logo": "https://upload.wikimedia.org/wikipedia/commons/9/99/Logo_de_Claro.svg"
     },
     {

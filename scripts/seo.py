@@ -18,7 +18,7 @@ import xml.etree.ElementTree as ET
 
 SITE = "https://lucascasagrande.com"
 MANAGED_ID = "portfolio-seo"
-_EXCLUDED = {"/404.html", "/404/", "/gracias/", "/thanks/"}
+_EXCLUDED = {"/404.html", "/404/", "/gracias/", "/thanks/", "/links/"}
 _SOCIAL_PROFILES = (
     "https://vimeo.com/lucascasagrande",
     "https://www.behance.net/lucascasagrande",

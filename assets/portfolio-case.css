@@ -1,4 +1,4 @@
-#case-film, .casework-chapter, #material-behance { scroll-margin-top: 100px; }
+#case-film, .casework-chapter, .casework-item[id], #material-behance { scroll-margin-top: 100px; }
 .casework-nav {
   display: flex;
   flex-wrap: wrap;

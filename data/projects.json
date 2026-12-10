@@ -873,55 +873,85 @@
     ]
   },
   {
-    "slug": "claro-cgi",
-    "num": "12",
-    "title": "CLARO / ORC",
-    "sub": "Plano de personaje / CGI",
+    "slug": "claro-reel",
+    "title": "CLARO / ANIMACIÓN 3D",
+    "sub": "Reel y piezas cortas",
     "tags": [
-      "Personaje",
+      "Animación",
       "CGI",
       "Composición"
     ],
-    "img": "/assets/projects/hd/claro-cgi.webp",
-    "body": "Un plano de personaje CGI para Claro, publicado con el nombre Orc. El fragmento concentra la atención en la presencia del personaje, la textura y el trabajo de iluminación de la escena.",
-    "url": "/work/claro-cgi/",
-    "vimeo": "https://vimeo.com/729842986",
-    "focus": "Un fragmento de tres segundos: el diseño, la iluminación y el gesto concentran la presencia del personaje.",
-    "vid": "729842986",
+    "img": "/assets/projects/hd/claro-reel.webp",
+    "vid": "832067590",
+    "vimeo": "https://vimeo.com/832067590",
+    "url": "/work/claro-reel/",
+    "body": "El reel de Claro reúne escenas de personajes, carreras y mundos digitales. En las piezas individuales se puede ver completo el movimiento de cada plano.",
+    "focus": "Diseño de personajes, puesta de cámara y transiciones en 3D.",
+    "context": "Reel de animación / Claro",
     "video_status": "exact_title_match",
     "role": null,
+    "source": "https://vimeo.com/832067590",
+    "source_title": "REEL CLARO",
+    "duration": 30,
+    "width": 3840,
+    "height": 2160,
+    "quality_note": "Thumbnail limpio, sin interfaz de móvil. Es una compilación; rotularlo como reel.",
+    "num": "12",
     "category": "Motion y CGI",
-    "duration": 3,
     "sources": [
+      {
+        "title": "Video original en Vimeo",
+        "url": "https://vimeo.com/832067590"
+      },
       {
         "title": "Claro - Orc / Lucas Casagrande",
         "url": "https://vimeo.com/729842986",
         "type": "author_vimeo",
         "supports": "Título y alcance del fragmento."
+      },
+      {
+        "title": "RUBBER / Vimeo de Lucas Casagrande",
+        "url": "https://vimeo.com/831222839",
+        "supports": "Título, autor de la publicación, duración y formato; observación del thumbnail original."
+      },
+      {
+        "title": "SUPERMARKET / Vimeo de Lucas Casagrande",
+        "url": "https://vimeo.com/831219127",
+        "supports": "Título, autor de la publicación, duración y formato; observación del thumbnail original."
+      },
+      {
+        "title": "TRANSITION - OJS GLOVE / Vimeo de Lucas Casagrande",
+        "url": "https://vimeo.com/599807189",
+        "supports": "Título, autor de la publicación, duración y formato; observación del thumbnail original."
       }
     ],
-    "local_video": "/assets/videos/729842986.mp4",
     "sections": [
       {
         "id": "seleccion-visual",
         "nav": "Imágenes",
-        "label": "CLARO / ORC / Selección visual",
+        "label": "CLARO / REEL DE PERSONAJES / Selección visual",
         "title": "La imagen, en detalle.",
         "description": "Composición, luz y materialidad en una selección de imágenes del proyecto.",
         "images": [
           {
-            "image": "/assets/projects/frames/729842986-01.webp",
+            "image": "/assets/projects/frames/832067590-01.webp",
             "title": "Frame del film / 01",
-            "description": "CLARO / ORC / Selección de imagen del film"
+            "description": "CLARO / REEL DE PERSONAJES / Selección de imagen del film"
           },
           {
-            "image": "/assets/projects/frames/729842986-02.webp",
+            "image": "/assets/projects/frames/832067590-02.webp",
             "title": "Frame del film / 02",
-            "description": "CLARO / ORC / Selección de imagen del film"
+            "description": "CLARO / REEL DE PERSONAJES / Selección de imagen del film"
+          },
+          {
+            "image": "/assets/projects/frames/832067590-03.webp",
+            "title": "Frame del film / 03",
+            "description": "CLARO / REEL DE PERSONAJES / Selección de imagen del film"
           }
         ]
       }
-    ]
+    ],
+    "local_video": "/assets/videos/832067590.mp4"
   },
   {
     "slug": "gillette-j20",
@@ -2025,7 +2055,7 @@
       "Spot",
       "Entorno"
     ],
-    "img": "/assets/projects/hd/inegi.webp",
+    "img": "/assets/projects/inegi-film-cover.webp",
     "body": "Un spot de INEGI publicado junto al nombre de Peppermelon. Caminos, árboles y volúmenes de color construyen un territorio en miniatura de formas simples y materiales táctiles.",
     "url": "/work/inegi/",
     "vimeo": "https://vimeo.com/798885470",
@@ -2102,8 +2132,7 @@
         ]
       }
     ],
-    "thumbnail_label": "Desarrollo visual",
-    "video_poster": "/assets/projects/vimeo-798885470.webp"
+    "video_poster": "/assets/projects/inegi-film-cover.webp"
   },
   {
     "slug": "sofasummit",
@@ -2156,118 +2185,6 @@
             "image": "/assets/projects/frames/729863076-03.webp",
             "title": "Frame del film / 03",
             "description": "SOFASUMMIT / Selección de imagen del film"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "slug": "rubber",
-    "num": "26",
-    "title": "RUBBER",
-    "sub": "Un objeto, una regla de movimiento",
-    "tags": [
-      "Experimento",
-      "3D",
-      "Animación"
-    ],
-    "img": "/assets/projects/hd/rubber.webp",
-    "body": "Una pieza experimental que concentra la escena en una esfera roja dentro de un ambiente doméstico. El contraste entre el objeto, la pared y el pequeño cactus deja que el movimiento lleve la atención.",
-    "url": "/work/rubber/",
-    "vimeo": "https://vimeo.com/831222839",
-    "focus": "Explorar el carácter de un objeto mediante una puesta simple y un gesto de animación.",
-    "vid": "831222839",
-    "video_status": "exact_title_match",
-    "role": null,
-    "category": "Motion y CGI",
-    "context": "Estudio experimental / imagen y movimiento",
-    "duration": 4,
-    "sources": [
-      {
-        "title": "RUBBER / Vimeo de Lucas Casagrande",
-        "url": "https://vimeo.com/831222839",
-        "supports": "Título, autor de la publicación, duración y formato; observación del thumbnail original."
-      }
-    ],
-    "local_video": "/assets/videos/831222839.mp4",
-    "sections": [
-      {
-        "id": "seleccion-visual",
-        "nav": "Imágenes",
-        "label": "RUBBER / Selección visual",
-        "title": "La imagen, en detalle.",
-        "description": "Composición, luz y materialidad en una selección de imágenes del proyecto.",
-        "images": [
-          {
-            "image": "/assets/projects/frames/831222839-01.webp",
-            "title": "Frame del film / 01",
-            "description": "RUBBER / Selección de imagen del film"
-          },
-          {
-            "image": "/assets/projects/frames/831222839-02.webp",
-            "title": "Frame del film / 02",
-            "description": "RUBBER / Selección de imagen del film"
-          },
-          {
-            "image": "/assets/projects/frames/831222839-03.webp",
-            "title": "Frame del film / 03",
-            "description": "RUBBER / Selección de imagen del film"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "slug": "supermarket",
-    "num": "27",
-    "title": "SUPERMARKET",
-    "sub": "Lo cotidiano cambia de escala",
-    "tags": [
-      "Experimento",
-      "3D",
-      "Objeto"
-    ],
-    "img": "/assets/projects/hd/supermarket.webp",
-    "body": "Carritos de supermercado se reorganizan como una estructura escultórica dentro de un espacio de hormigón. Un objeto cotidiano se vuelve una composición de líneas, metal y acentos rojos.",
-    "url": "/work/supermarket/",
-    "vimeo": "https://vimeo.com/831219127",
-    "focus": "Buscar otra lectura de lo familiar a través de la repetición y la disposición espacial.",
-    "vid": "831219127",
-    "video_status": "exact_title_match",
-    "role": null,
-    "category": "Motion y CGI",
-    "context": "Estudio experimental / objeto cotidiano",
-    "duration": 4,
-    "sources": [
-      {
-        "title": "SUPERMARKET / Vimeo de Lucas Casagrande",
-        "url": "https://vimeo.com/831219127",
-        "supports": "Título, autor de la publicación, duración y formato; observación del thumbnail original."
-      }
-    ],
-    "local_video": "/assets/videos/831219127.mp4",
-    "sections": [
-      {
-        "id": "seleccion-visual",
-        "nav": "Imágenes",
-        "label": "SUPERMARKET / Selección visual",
-        "title": "La imagen, en detalle.",
-        "description": "Composición, luz y materialidad en una selección de imágenes del proyecto.",
-        "images": [
-          {
-            "image": "/assets/projects/frames/831219127-01.webp",
-            "title": "Frame del film / 01",
-            "description": "SUPERMARKET / Selección de imagen del film"
-          },
-          {
-            "image": "/assets/projects/frames/831219127-02.webp",
-            "title": "Frame del film / 02",
-            "description": "SUPERMARKET / Selección de imagen del film"
-          },
-          {
-            "image": "/assets/projects/frames/831219127-03.webp",
-            "title": "Frame del film / 03",
-            "description": "SUPERMARKET / Selección de imagen del film"
           }
         ]
       }
@@ -2328,121 +2245,5 @@
         ]
       }
     ]
-  },
-  {
-    "slug": "ojs-glove",
-    "num": "29",
-    "title": "OJS / GLOVE",
-    "sub": "Transición entre mundos",
-    "tags": [
-      "Transición",
-      "3D",
-      "Música"
-    ],
-    "img": "/assets/projects/hd/ojs-glove.webp",
-    "body": "Una transición audiovisual publicada como OJS Glove. La pieza recorre un universo de planetas, materia y color dentro de una composición circular.",
-    "url": "/work/ojs-glove/",
-    "vimeo": "https://vimeo.com/599807189",
-    "focus": "Construir continuidad entre distintas escalas y atmósferas mediante el movimiento.",
-    "vid": "599807189",
-    "video_status": "exact_title_match",
-    "role": null,
-    "category": "Música y exploración",
-    "context": "Transición / OJS Glove",
-    "duration": 10,
-    "sources": [
-      {
-        "title": "TRANSITION - OJS GLOVE / Vimeo de Lucas Casagrande",
-        "url": "https://vimeo.com/599807189",
-        "supports": "Título, autor de la publicación, duración y formato; observación del thumbnail original."
-      }
-    ],
-    "sections": [
-      {
-        "id": "seleccion-visual",
-        "nav": "Imágenes",
-        "label": "OJS / GLOVE / Selección visual",
-        "title": "La imagen, en detalle.",
-        "description": "Composición, luz y materialidad en una selección de imágenes del proyecto.",
-        "images": [
-          {
-            "image": "/assets/projects/frames/599807189-01.webp",
-            "title": "Frame del film / 01",
-            "description": "OJS / GLOVE / Selección de imagen del film"
-          },
-          {
-            "image": "/assets/projects/frames/599807189-02.webp",
-            "title": "Frame del film / 02",
-            "description": "OJS / GLOVE / Selección de imagen del film"
-          },
-          {
-            "image": "/assets/projects/frames/599807189-03.webp",
-            "title": "Frame del film / 03",
-            "description": "OJS / GLOVE / Selección de imagen del film"
-          }
-        ]
-      }
-    ],
-    "local_video": "/assets/videos/599807189.mp4"
-  },
-  {
-    "slug": "claro-reel",
-    "title": "CLARO / REEL DE PERSONAJES",
-    "sub": "Una colección de mundos y personajes",
-    "tags": [
-      "Personajes",
-      "3D",
-      "Motion"
-    ],
-    "img": "/assets/projects/hd/claro-reel.webp",
-    "vid": "832067590",
-    "vimeo": "https://vimeo.com/832067590",
-    "url": "/work/claro-reel/",
-    "body": "Una selección audiovisual de piezas para Claro, publicada como Reel Claro. Personajes de distintos registros, entornos digitales y tratamientos de imagen conviven en una compilación de 30 segundos.",
-    "focus": "El personaje como punto de entrada a diferentes universos visuales.",
-    "context": "Reel de personajes / Claro",
-    "video_status": "exact_title_match",
-    "role": null,
-    "source": "https://vimeo.com/832067590",
-    "source_title": "REEL CLARO",
-    "duration": 30,
-    "width": 3840,
-    "height": 2160,
-    "quality_note": "Thumbnail limpio, sin interfaz de móvil. Es una compilación; rotularlo como reel.",
-    "num": "30",
-    "category": "Motion y CGI",
-    "sources": [
-      {
-        "title": "Video original en Vimeo",
-        "url": "https://vimeo.com/832067590"
-      }
-    ],
-    "sections": [
-      {
-        "id": "seleccion-visual",
-        "nav": "Imágenes",
-        "label": "CLARO / REEL DE PERSONAJES / Selección visual",
-        "title": "La imagen, en detalle.",
-        "description": "Composición, luz y materialidad en una selección de imágenes del proyecto.",
-        "images": [
-          {
-            "image": "/assets/projects/frames/832067590-01.webp",
-            "title": "Frame del film / 01",
-            "description": "CLARO / REEL DE PERSONAJES / Selección de imagen del film"
-          },
-          {
-            "image": "/assets/projects/frames/832067590-02.webp",
-            "title": "Frame del film / 02",
-            "description": "CLARO / REEL DE PERSONAJES / Selección de imagen del film"
-          },
-          {
-            "image": "/assets/projects/frames/832067590-03.webp",
-            "title": "Frame del film / 03",
-            "description": "CLARO / REEL DE PERSONAJES / Selección de imagen del film"
-          }
-        ]
-      }
-    ],
-    "local_video": "/assets/videos/832067590.mp4"
   }
 ]

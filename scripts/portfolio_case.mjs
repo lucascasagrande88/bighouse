@@ -48,7 +48,8 @@ function figure(item, lang, zoom) {
   const layout = item.wide ? ' casework-wide' : '';
   const dimensions = ' width="' + item.w + '" height="' + item.h + '"';
   if (item.type === 'video') {
-    return '<figure class="casework-item casework-motion">' +
+    const anchor = item.id ? ' id="' + escape(item.id) + '"' : '';
+    return '<figure class="casework-item casework-motion"' + anchor + '>' +
       '<video controls playsinline preload="none" poster="' + escape(item.poster) + '" aria-label="' + label + '"' + dimensions + '>' +
       '<source src="' + source + '" type="video/mp4"></video><figcaption>' + label + '</figcaption></figure>';
   }

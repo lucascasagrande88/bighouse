@@ -944,6 +944,132 @@
           }
         ]
       }
+    },
+    "claro-reel": {
+      "pieces": {
+        "media": [
+          {
+            "type": "video",
+            "id": "orco-grito",
+            "src": "/assets/videos/729842986.mp4",
+            "poster": "/assets/projects/hd/claro-cgi.webp",
+            "w": 1280,
+            "h": 720,
+            "caption": {
+              "es": "Orco · Grito",
+              "en": "Orc · Roar"
+            }
+          },
+          {
+            "type": "video",
+            "id": "orco-lucha",
+            "src": "/assets/casework/claro-reel/orco-lucha.mp4",
+            "poster": "/assets/casework/claro-reel/orco-lucha.webp",
+            "w": 1280,
+            "h": 720,
+            "caption": {
+              "es": "Orco · Lucha",
+              "en": "Orc · Fight"
+            }
+          },
+          {
+            "type": "video",
+            "id": "bicho-robot",
+            "src": "/assets/casework/claro-reel/bicho-robot.mp4",
+            "poster": "/assets/casework/claro-reel/bicho-robot.webp",
+            "w": 1280,
+            "h": 720,
+            "caption": {
+              "es": "Bicho robot",
+              "en": "Robot creature"
+            }
+          },
+          {
+            "type": "video",
+            "id": "carrera",
+            "src": "/assets/casework/claro-reel/carrera.mp4",
+            "poster": "/assets/casework/claro-reel/carrera.webp",
+            "w": 1280,
+            "h": 720,
+            "caption": {
+              "es": "Carrera",
+              "en": "Race"
+            }
+          },
+          {
+            "type": "video",
+            "id": "hombre-pixel",
+            "src": "/assets/casework/claro-reel/hombre-pixel.mp4",
+            "poster": "/assets/casework/claro-reel/hombre-pixel.webp",
+            "w": 1280,
+            "h": 720,
+            "caption": {
+              "es": "Hombre Pixel",
+              "en": "Pixel Man"
+            }
+          },
+          {
+            "type": "video",
+            "id": "mujer-monstruo",
+            "src": "/assets/casework/claro-reel/mujer-monstruo.mp4",
+            "poster": "/assets/casework/claro-reel/mujer-monstruo.webp",
+            "w": 1280,
+            "h": 720,
+            "caption": {
+              "es": "Mujer monstruo",
+              "en": "Monster woman"
+            }
+          },
+          {
+            "type": "video",
+            "id": "mujer-roja",
+            "src": "/assets/casework/claro-reel/mujer-roja.mp4",
+            "poster": "/assets/casework/claro-reel/mujer-roja.webp",
+            "w": 1280,
+            "h": 720,
+            "caption": {
+              "es": "Mujer roja",
+              "en": "Woman in red"
+            }
+          },
+          {
+            "type": "video",
+            "id": "rubber",
+            "src": "/assets/videos/831222839.mp4",
+            "poster": "/assets/projects/hd/rubber.webp",
+            "w": 1280,
+            "h": 720,
+            "caption": {
+              "es": "Rubber",
+              "en": "Rubber"
+            }
+          },
+          {
+            "type": "video",
+            "id": "supermarket",
+            "src": "/assets/videos/831219127.mp4",
+            "poster": "/assets/projects/hd/supermarket.webp",
+            "w": 1280,
+            "h": 720,
+            "caption": {
+              "es": "Supermarket",
+              "en": "Supermarket"
+            }
+          },
+          {
+            "type": "video",
+            "id": "ojs-glove",
+            "src": "/assets/videos/599807189.mp4",
+            "poster": "/assets/projects/hd/ojs-glove.webp",
+            "w": 1280,
+            "h": 720,
+            "caption": {
+              "es": "OJS / Glove",
+              "en": "OJS / Glove"
+            }
+          }
+        ]
+      }
     }
   }
 }

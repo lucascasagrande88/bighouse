@@ -71,14 +71,6 @@
       "supports": "Versión y título del film."
     }
   ],
-  "claro-cgi": [
-    {
-      "title": "Claro - Orc / Lucas Casagrande",
-      "url": "https://vimeo.com/729842986",
-      "type": "author_vimeo",
-      "supports": "Título y alcance del fragmento."
-    }
-  ],
   "gillette-j20": [
     {
       "title": "Gillette J20 - MPC Shanghai / Lucas Casagrande",
@@ -285,20 +277,6 @@
       "supports": "Título, autor de la publicación, duración y formato; observación del thumbnail original."
     }
   ],
-  "rubber": [
-    {
-      "title": "RUBBER / Vimeo de Lucas Casagrande",
-      "url": "https://vimeo.com/831222839",
-      "supports": "Título, autor de la publicación, duración y formato; observación del thumbnail original."
-    }
-  ],
-  "supermarket": [
-    {
-      "title": "SUPERMARKET / Vimeo de Lucas Casagrande",
-      "url": "https://vimeo.com/831219127",
-      "supports": "Título, autor de la publicación, duración y formato; observación del thumbnail original."
-    }
-  ],
   "toyota-tvc": [
     {
       "title": "TOYOTA Horizontal final TVC / Vimeo de Lucas Casagrande",
@@ -306,7 +284,23 @@
       "supports": "Título, autor de la publicación, duración y formato; observación del thumbnail original."
     }
   ],
-  "ojs-glove": [
+  "claro-reel": [
+    {
+      "title": "Claro - Orc / Lucas Casagrande",
+      "url": "https://vimeo.com/729842986",
+      "type": "author_vimeo",
+      "supports": "Título y alcance del fragmento."
+    },
+    {
+      "title": "RUBBER / Vimeo de Lucas Casagrande",
+      "url": "https://vimeo.com/831222839",
+      "supports": "Título, autor de la publicación, duración y formato; observación del thumbnail original."
+    },
+    {
+      "title": "SUPERMARKET / Vimeo de Lucas Casagrande",
+      "url": "https://vimeo.com/831219127",
+      "supports": "Título, autor de la publicación, duración y formato; observación del thumbnail original."
+    },
     {
       "title": "TRANSITION - OJS GLOVE / Vimeo de Lucas Casagrande",
       "url": "https://vimeo.com/599807189",
