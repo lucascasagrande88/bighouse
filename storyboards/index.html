@@ -14,8 +14,10 @@
   <link rel="icon" href="/storyboards/logo.svg">
   <link rel="preload" as="fetch" href="/storyboards/datos/current.json" crossorigin="anonymous">
   <link rel="stylesheet" href="/storyboards/plano.css">
+  <link rel="stylesheet" href="/storyboards/notas.css?v=2">
   <script defer src="/storyboards/icons.js"></script>
-  <script defer src="/storyboards/review.js"></script>
+  <script defer src="/storyboards/review.js?v=2"></script>
+  <script defer src="/storyboards/notas.js?v=2"></script>
 </head>
 <body class="loading">
 <header>
@@ -23,7 +25,7 @@
   <div class="div"></div>
   <div class="name"><h1 id="name" class="ell">Al lado del camino</h1><div id="meta">Storyboard · Lucas Casagrande</div></div>
   <div class="grow"></div>
-  <span id="saved" data-i="LockKeyhole">Solo lectura</span>
+  <span id="saved" data-i="MessageCircle">Revisión</span>
   <button class="clean" data-a="list" id="reviewlist" title="Buscar un plano · L" data-i="Search"><span>Buscar</span></button>
   <button class="clean" data-a="info" title="Ficha del corto" data-i="BookOpen"><span>Ficha</span></button>
   <button class="black btn" data-a="share" title="Compartir storyboard" data-i="Share"><span>Compartir</span></button>
@@ -49,7 +51,7 @@
       <button class="ico" data-a="plus" title="Acercar" data-i="Plus"></button><i></i>
       <button class="ico" data-a="focus" title="Ampliar visor · F" id="expand" data-i="Maximize2"></button>
     </div>
-    <div id="tools" class="tray"><button class="ico" data-a="hide" id="eyes" title="Mostrar u ocultar marcas · V" data-i="Eye"></button></div>
+    <div id="tools" class="tray"><button id="pointNote" class="ico on" data-a="comment" title="Marcar un punto para comentar · C" data-i="MessageCircle"></button><button class="ico" data-a="hide" id="eyes" title="Mostrar u ocultar marcas · V" data-i="Eye"></button></div>
     <div class="sides">
       <button class="back" data-a="prev" title="Plano anterior · ←" data-i="ChevronLeft"></button>
       <button class="forward" data-a="next" title="Plano siguiente · →" data-i="ChevronRight"></button>
@@ -61,7 +63,10 @@
     <div id="shot"></div>
     <div id="tabs"></div>
     <div id="detail"></div>
-    <div id="bottom"><button class="btn" data-a="linkShot" id="copyshot" data-i="Link2">Copiar enlace al plano</button></div>
+    <div id="bottom">
+      <button class="btn black" data-a="comment" title="Agregar nota" data-i="MessageCircle">Comentar</button>
+      <button class="btn" data-a="studio" title="Regenerar en la PC del estudio" data-i="RotateCcw">Regenerar</button>
+    </div>
   </aside>
 </main>
 <footer>

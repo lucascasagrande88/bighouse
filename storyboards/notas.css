@@ -1,0 +1,47 @@
+#bottom {display:flex;gap:8px;flex-wrap:wrap}
+#bottom .btn {flex:1;min-width:110px;padding:0 8px}
+#artboard,.iszoom #artboard{cursor:crosshair}
+.playing #artboard{cursor:pointer}
+#tabs .quick{display:none}
+#tabs{flex-shrink:0}
+.notePicture {position:relative;flex:none;width:64px;aspect-ratio:9/16}
+.notePicture img{width:100%;height:100%;border-radius:6px;object-fit:contain}
+.notePicture b{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);background:#fa521b;color:white;font-size:11px;border-radius:50%;min-width:20px;height:20px;box-shadow:0 0 0 1px white}
+.noteTop{display:flex;gap:20px;align-items:center;margin-bottom:15px}
+.noteTop p{margin:4px 0}
+.noteTop small,.noteHelp,.studioHint{font-size:12px;color:#697079;line-height:1.5}
+.commentModal{width:min(510px,94vw)}
+#newComment .field{display:grid;gap:6px;margin:12px 0}
+#newComment textarea,#newComment input,.studioText{font:inherit;font-size:15px;line-height:1.4;width:100%;resize:vertical;padding:10px 12px;border-radius:8px;border:1px solid #d7d9dd;background:white;color:inherit}
+#newComment textarea:focus,#newComment input:focus,.studioText:focus{outline:2px solid #ff652c;outline-offset:1px}
+.noteButtons{display:flex;gap:16px;padding:9px 0 0 32px}
+.tinyBtn{font-size:12px;font-weight:600;color:#545861;height:25px}
+.tinyBtn:hover{text-decoration:underline}
+.tinyBtn.warning,#noteError,#studioError{color:#aa351b}
+#noteError,#studioError{line-height:1.45;font-size:13px}
+.plainText,.note .body{overflow-wrap:anywhere;white-space:pre-wrap}
+.studioLink,.studioLink:visited{text-decoration:none;color:inherit}
+.studioLink.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px}
+.studioLink.btn.black{color:white}
+#studioForm .field{margin:12px 0;display:grid;gap:5px}
+#studioForm .studioHint{margin:7px 0}
+.studioRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#studioForm .studioRow .field{flex:1;min-width:124px}
+.studioChecks{display:grid;gap:7px;max-height:147px;overflow:auto}
+.studioChecks label{display:flex;align-items:baseline;gap:7px;font-size:13px;overflow-wrap:anywhere;padding:6px;background:var(--soft);border-radius:7px}
+.studioChecks input{width:14px;height:14px;accent-color:#fa521b;flex:none}
+#studioForm .modalfoot{flex-wrap:wrap}
+#generationStatus{font-size:13px;line-height:1.5;margin:8px 0}
+@media(max-width:650px),(max-height:550px){
+ #tabs .quick{display:flex;align-items:center;justify-content:center;width:30px;height:28px;border-radius:6px;background:#f1f2f4;color:#24272a}
+ #tabs{gap:11px}
+ #bottom{display:none}
+ .noteHelp{display:none}
+ .noteTop{gap:14px;margin-bottom:10px}
+ .notePicture{width:48px}
+ #newComment textarea,#newComment input,.studioText{font-size:16px}
+ .noteButtons{padding-left:8px}
+ .commentModal .modalbody,.studioModal .modalbody{padding:10px 16px 16px}
+}
+@media(max-width:365px){#tabs{gap:6px}#tabs small{display:none}}
+

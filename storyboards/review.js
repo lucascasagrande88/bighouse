@@ -131,8 +131,8 @@ const corrections=s=>s.notes.filter(n=>!n.done), baseLink=()=>location.origin+'/
 const playLabel=()=>{const p=$('#play');p.title=playing?'Pausar · Espacio':'Reproducir · Espacio';p.setAttribute('aria-label',p.title)};
 function showTools(){
  $('#eyes').innerHTML=ic(hidden?'EyeOff':'Eye'); $('#eyes').classList.toggle('on',hidden);
- $('#tools').hidden=!shot().notes.some(n=>!n.done&&n.kind!=='general');
- $('#hint').textContent=shot().id+'  ·  '+shot().title;
+ $('#eyes').hidden=!shot().notes.some(n=>!n.done&&n.kind!=='general');
+ $('#hint').textContent='Tocá la imagen para comentar';
  $('#expand').innerHTML=ic(document.body.classList.contains('focus')?'Minimize2':'Maximize2');
 }
 function paint(){
@@ -158,16 +158,16 @@ art.onload=()=>{if(b)fit()};
 function sidebar(){
  const s=shot(), n=s.notes, count=corrections(s).length;
  $('#shot').innerHTML='<div class="row"><div class="shotno"><b>'+esc(s.id)+'</b><em> PLANO '+pad(idx+1)+' / '+b.shots.length+'</em></div><span class="grow"></span><span class="status '+s.status+'">'+esc(statusNames[s.status])+'</span></div><div class="shot-title">'+esc(s.title)+'</div><div class="time">'+ic('Clock3',14)+'<span class="mono">'+tc(offsets[idx])+' – '+tc(offsets[idx]+s.frames)+'</span><span class="chip">'+sec(s.frames)+'</span></div>';
- $('#tabs').innerHTML=btn('tab','','Dirección',tab==='directions'?'on':'','Dirección','directions')+btn('tab','','Notas <span class="count">'+count+'</span>',tab==='notes'?'on':'','Notas','notes')+'<span class="grow"></span><small>V'+s.version+'</small>';
+ $('#tabs').innerHTML=btn('tab','','Dirección',tab==='directions'?'on':'','Dirección','directions')+btn('tab','','Notas <span class="count">'+count+'</span>',tab==='notes'?'on':'','Notas','notes')+'<span class="grow"></span><small>V'+s.version+'</small>'+btn('comment','MessageCircle','','quick','Comentar')+btn('studio','RotateCcw','','quick','Regenerar');
  if(tab==='notes'){
-  side.innerHTML=n.map(m=>'<article class="note '+(m.id===marked?'selected':'')+(m.done?' resolved':'')+'" data-a="mark" data-v="'+m.id+'" tabindex="0" role="button"><div class="row"><span class="num">'+m.number+'</span><b>'+esc(m.by)+'</b><span class="tiny">'+(m.done?'Resuelta':m.kind==='general'?'General':'Sobre el plano')+'</span></div><div class="body">'+esc(m.text)+'</div></article>').join('')||'<div class="emptytext">Este plano no tiene notas.</div>';
+  side.innerHTML=n.map(m=>'<article class="note '+(m.id===marked?'selected':'')+(m.done?' resolved':'')+'" data-a="mark" data-v="'+m.id+'" tabindex="0" role="button"><div class="row"><span class="num">'+m.number+'</span><b>'+esc(m.by)+'</b><span class="tiny">'+(m.done?'Resuelta':m.kind==='general'?'General':'Sobre el plano')+'</span></div><div class="body">'+esc(m.text)+'</div>'+noteActions(m)+'</article>').join('')||'<div class="emptytext">Tocá un punto de la foto para dejar una nota.</div>';
  }else{
   side.innerHTML=Object.entries({action:'Acción',cue:'Señal musical',lens:'Encuadre y lente',camera:'Cámara',light:'Luz',lock:'Continuidad',exit:'Empalme'}).map(([k,label])=>s[k]?'<div class="direction"><h3>'+label+'</h3><p>'+esc(s[k])+'</p></div>':'').join('');
  }
  side.scrollTop=0;
 }
 function mark(id){if(playing)stop();marked=id;tab='notes';hidden=false;sidebar();showTools();renderNotes();side.querySelector('.selected')?.scrollIntoView({block:'nearest'})}
-function info(){dialog('Ficha del corto','<h2>'+esc(b.title)+'</h2><p>Lucas Casagrande · '+b.format+' · '+b.fps+' fps</p><p>'+esc(b.description)+'</p><p>'+esc(b.audioName)+'</p><hr><p>'+b.shots.length+' planos · '+tc(total,false)+' · Revisión '+b.revision+'</p><small>Vista de solo lectura. Se actualiza cuando cambia el montaje.</small>')}
+function info(){dialog('Ficha del corto','<h2>'+esc(b.title)+'</h2><p>Lucas Casagrande · '+b.format+' · '+b.fps+' fps</p><p>'+esc(b.description)+'</p><p>'+esc(b.audioName)+'</p><hr><p>'+b.shots.length+' planos · '+tc(total,false)+' · Revisión '+b.revision+'</p><small>Tocá la foto para comentar un detalle. El montaje y las notas se actualizan al recibir cambios.</small>')}
 async function copyLink(specific){
  let url=baseLink()+(specific?'#'+shot().id:'');
  try{await navigator.clipboard.writeText(url);modal.close();toast(specific?'Enlace al plano '+shot().id+' copiado':'Enlace al storyboard copiado')}
@@ -177,6 +177,11 @@ function act(a,v){
  if(!b)return;
  if(playing&&!['mute','focus','play','plus','minus','fit','tlplus','tlminus'].includes(a))stop();
  switch(a){
+ case 'comment':newNote();break;
+ case 'studio':studioDialog();break;
+ case 'comment-edit':editComment(v);break;
+ case 'comment-solve':solveComment(v);break;
+ case 'comment-delete':deleteComment(v);break;
  case 'close':modal.close();break;
  case 'play':start();break;
  case 'mute':muted=!muted;vol();paintWave();break;
@@ -200,14 +205,23 @@ function act(a,v){
  case 'list':case 'reviewlist':reviewList(v||'all');break;
  case 'linkShot':copyLink(true);break;
  case 'linkBoard':copyLink(false);break;
- case 'share':dialog('Compartir storyboard','<p>Cualquier persona con el enlace puede ver el montaje y las notas en modo de solo lectura.</p><div class="sharelinks">'+btn('linkBoard','Copy','Copiar enlace al storyboard','btn black')+btn('linkShot','Link2','Copiar enlace al plano '+esc(shot().id),'btn')+'</div>');break;
- case 'help':dialog('Atajos',Object.entries({'Espacio':'Reproducir o pausar','←  →':'Plano anterior o siguiente',',  .':'Retroceder o avanzar un fotograma','Inicio':'Ir al comienzo','V':'Mostrar u ocultar marcas','F':'Ampliar el visor','G':'Ver todos los planos','0':'Ajustar la imagen','L':'Buscar','M':'Silenciar o activar el audio'}).map(([k,label])=>'<div class="sheetline between">'+label+'<span class="key">'+k+'</span></div>').join(''));break;
+ case 'share':dialog('Compartir storyboard','<p>Quien tenga el enlace podrá ver el montaje y comentar los cuadros. La generación de imágenes queda en la PC del estudio.</p><div class="sharelinks">'+btn('linkBoard','Copy','Copiar enlace al storyboard','btn black')+btn('linkShot','Link2','Copiar enlace al plano '+esc(shot().id),'btn')+'</div>');break;
+ case 'help':dialog('Atajos',Object.entries({'C':'Comentar el cuadro','Espacio':'Reproducir o pausar','←  →':'Plano anterior o siguiente',',  .':'Retroceder o avanzar un fotograma','Inicio':'Ir al comienzo','V':'Mostrar u ocultar marcas','F':'Ampliar el visor','G':'Ver todos los planos','0':'Ajustar la imagen','L':'Buscar','M':'Silenciar o activar el audio'}).map(([k,label])=>'<div class="sheetline between">'+label+'<span class="key">'+k+'</span></div>').join(''));break;
  }
 }
 let dragStart;
-board.onpointerdown=e=>{if(e.target.closest('button')||!b)return;dragStart=[e.clientX,e.clientY,...pan];board.setPointerCapture(e.pointerId)};
-board.onpointermove=e=>{if(dragStart&&scale>1){pan=[dragStart[2]+e.clientX-dragStart[0],dragStart[3]+e.clientY-dragStart[1]];fit()}};
-board.onpointerup=e=>{if(dragStart&&scale<=1){let delta=e.clientX-dragStart[0];if(Math.abs(delta)>40&&Math.abs(e.clientY-dragStart[1])<65) act(delta<0?'next':'prev');else if(Math.abs(delta)<5)act('play')}dragStart=null};
+board.onpointerdown=e=>{if(e.target.closest('button')||!b||!e.isPrimary||e.button!==0)return;dragStart=[e.clientX,e.clientY,...pan];board.setPointerCapture(e.pointerId)};
+board.onpointermove=e=>{if(dragStart&&scale>1&&Math.hypot(e.clientX-dragStart[0],e.clientY-dragStart[1])>6){pan=[dragStart[2]+e.clientX-dragStart[0],dragStart[3]+e.clientY-dragStart[1]];fit()}};
+board.onpointerup=e=>{
+ if(!dragStart || !e.isPrimary)return;
+ const [x,y]=dragStart;dragStart=null;
+ const dx=e.clientX-x,dy=e.clientY-y;
+ if(scale<=1&&Math.abs(dx)>40&&Math.abs(dy)<65){act(dx<0?'next':'prev');return}
+ if(Math.hypot(dx,dy)>7)return;
+ if(playing){stop();return}
+ const bounds=board.getBoundingClientRect();
+ newNote({x:cl((e.clientX-bounds.left)/bounds.width,0,1),y:cl((e.clientY-bounds.top)/bounds.height,0,1)});
+};
 board.onpointercancel=()=>dragStart=null;
 document.onclick=e=>{let el=e.target.closest('[data-a]');if(el)act(el.dataset.a,el.dataset.v)};
 document.onkeydown=e=>{
@@ -216,7 +230,7 @@ document.onkeydown=e=>{
  let k=e.key.toLowerCase();
  if(k==='escape'){act(grid?'single':document.body.classList.contains('focus')?'focus':'fit');return}
  if(k===','||k==='.'){stop();stepTo(frame+(k===','?-1:1),true);return}
- const a={' ':'play',arrowleft:'prev',arrowright:'next',home:'start',g:'grid',l:'list',f:'focus',v:'hide',m:'mute','0':'fit','?':'help','+':'plus','-':'minus','=':'plus'}[k];
+ const a={' ':'play',arrowleft:'prev',arrowright:'next',home:'start',g:'grid',l:'list',c:'comment',f:'focus',v:'hide',m:'mute','0':'fit','?':'help','+':'plus','-':'minus','=':'plus'}[k];
  if(a){e.preventDefault();act(a)}
 };
 new ResizeObserver(()=>{if(b){fit();paintWave();reveal(true)}}).observe(stage);
@@ -240,6 +254,7 @@ async function load(){
    if(s.file)data.thumbs.set(s.file,'data:image/webp;base64,'+s.thumb);
    s.notes.forEach((n,i)=>{n.id=String(i+1);n.number=Number(n.number)||i+1;n.points=n.points||[]})
  }
+ for(const s of data.shots)s.directorNotes=[...s.notes];
  b=data;idx=Math.max(0,b.shots.findIndex(s=>s.id===old));timing();frame=offsets[idx];resetDraft();
  document.title=b.title+' · Plano';$('#name').textContent=b.title;
  $('#meta').textContent=[b.shots.length+' planos',tc(total,false),b.format,b.fps+' fps'].join('  ·  ');
@@ -249,10 +264,11 @@ async function load(){
  wave=(b.peaks||[]).map(v=>v/255);
  document.body.classList.remove('loading');$('#splash').hidden=true;
  paint();sidebar();timeline(true);highlight();if(!old)openHash();else toast('Storyboard actualizado');
+ if(typeof refreshComments==='function')refreshComments();
  }catch(err){if(!b)$('#splash span').textContent='No se pudo abrir el storyboard. Reintentando…';console.error(err)}
  finally{refreshing=false}
 }
 document.addEventListener('visibilitychange',load);
 window.addEventListener('focus',load);
-setInterval(load,25000);load();
+setInterval(load,25000);
 
