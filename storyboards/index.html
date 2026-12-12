@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#ffffff">
+  <title>Al lado del camino · Plano</title>
+  <meta property="og:title" content="Al lado del camino · Storyboard">
+  <meta property="og:description" content="Un corto de Lucas Casagrande. Recorré los planos o reproducí el montaje con audio.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lucascasagrande.com/storyboards/">
+  <link rel="icon" href="/storyboards/logo.svg">
+  <link rel="preload" as="fetch" href="/storyboards/datos/current.json" crossorigin="anonymous">
+  <link rel="stylesheet" href="/storyboards/plano.css">
+  <script defer src="/storyboards/icons.js"></script>
+  <script defer src="/storyboards/review.js"></script>
+</head>
+<body class="loading">
+<header>
+  <div class="brand"><img src="/storyboards/logo.svg" alt="">Plano</div>
+  <div class="div"></div>
+  <div class="name"><h1 id="name" class="ell">Al lado del camino</h1><div id="meta">Storyboard · Lucas Casagrande</div></div>
+  <div class="grow"></div>
+  <span id="saved" data-i="LockKeyhole">Solo lectura</span>
+  <button class="clean" data-a="list" id="reviewlist" title="Buscar un plano · L" data-i="Search"><span>Buscar</span></button>
+  <button class="clean" data-a="info" title="Ficha del corto" data-i="BookOpen"><span>Ficha</span></button>
+  <button class="black btn" data-a="share" title="Compartir storyboard" data-i="Share"><span>Compartir</span></button>
+</header>
+<main>
+  <section id="stage" aria-label="Visor del storyboard">
+    <div id="surface">
+      <div id="artboard">
+        <img id="art" alt="" draggable="false">
+        <img id="overlay" alt="" draggable="false">
+        <svg id="drawing" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div id="pins"></div>
+      </div>
+      <div id="empty"></div>
+    </div>
+    <div class="viewmode" id="viewmode">
+      <button data-a="single" title="Un plano" data-i="Square"></button>
+      <button data-a="grid" title="Ver todos los planos · G" data-i="LayoutGrid"></button>
+    </div>
+    <div id="zoom" class="tray">
+      <button class="ico" data-a="minus" title="Alejar" data-i="Minus"></button>
+      <button data-a="fit" title="Ajustar al visor · 0" id="zoomval">100%</button>
+      <button class="ico" data-a="plus" title="Acercar" data-i="Plus"></button><i></i>
+      <button class="ico" data-a="focus" title="Ampliar visor · F" id="expand" data-i="Maximize2"></button>
+    </div>
+    <div id="tools" class="tray"><button class="ico" data-a="hide" id="eyes" title="Mostrar u ocultar marcas · V" data-i="Eye"></button></div>
+    <div class="sides">
+      <button class="back" data-a="prev" title="Plano anterior · ←" data-i="ChevronLeft"></button>
+      <button class="forward" data-a="next" title="Plano siguiente · →" data-i="ChevronRight"></button>
+    </div>
+    <div id="stagefoot"><button class="help" data-a="help" title="Ver atajos" data-i="Keyboard"></button><span id="hint"></span></div>
+    <div id="grid"></div>
+  </section>
+  <aside aria-label="Detalle del plano">
+    <div id="shot"></div>
+    <div id="tabs"></div>
+    <div id="detail"></div>
+    <div id="bottom"><button class="btn" data-a="linkShot" id="copyshot" data-i="Link2">Copiar enlace al plano</button></div>
+  </aside>
+</main>
+<footer>
+  <div class="transport">
+    <div class="left"><div id="sound"></div><button id="vol" class="ico" data-a="mute" title="Activar o silenciar · M" data-i="Volume2"></button></div>
+    <div class="playback">
+      <button class="ico" data-a="start" data-i="SkipBack" title="Al principio · Inicio"></button>
+      <button class="ico" data-a="prev" data-i="StepBack" title="Plano anterior"></button>
+      <button class="play" data-a="play" id="play" title="Reproducir · Espacio" data-i="Play"></button>
+      <button class="ico" data-a="next" data-i="StepForward" title="Plano siguiente"></button>
+      <div id="clock"><b id="current">00:00:00</b><span>/</span><span id="total"></span></div>
+    </div>
+    <div class="right">
+      <button data-a="scale" class="ico" id="mode" title="Alternar entre ancho uniforme y duración real" data-i="GalleryHorizontal"></button>
+      <button class="ico small" data-a="tlminus" data-i="Minus" title="Reducir escala"></button>
+      <input id="slider" type="range" min="0" max="100" step="1" value="42" aria-label="Escala de la línea de tiempo">
+      <button class="ico small" data-a="tlplus" data-i="Plus" title="Aumentar escala"></button>
+      <button class="ico" id="mobile-focus" data-a="focus" data-i="Maximize2" title="Ampliar visor"></button>
+    </div>
+  </div>
+  <div id="strip" aria-label="Línea de tiempo">
+    <div id="sequence"><div id="ruler"></div><div id="clips"></div><canvas id="wave"></canvas><div id="head"></div></div>
+  </div>
+</footer>
+<div id="splash" role="status"><img src="/storyboards/logo.svg" alt=""><span>Cargando el storyboard…</span><noscript>Activá JavaScript para ver el storyboard.</noscript></div>
+<audio id="audio" preload="auto"></audio>
+<dialog id="modal"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>
