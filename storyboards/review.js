@@ -132,7 +132,7 @@ const playLabel=()=>{const p=$('#play');p.title=playing?'Pausar · Espacio':'Rep
 function showTools(){
  $('#eyes').innerHTML=ic(hidden?'EyeOff':'Eye'); $('#eyes').classList.toggle('on',hidden);
  $('#eyes').hidden=!shot().notes.some(n=>!n.done&&n.kind!=='general');
- $('#hint').textContent='Tocá la imagen para comentar';
+ $('#hint').textContent='Clic para comentar · Arrastrá para reemplazar';
  $('#expand').innerHTML=ic(document.body.classList.contains('focus')?'Minimize2':'Maximize2');
 }
 function paint(){
@@ -205,8 +205,8 @@ function act(a,v){
  case 'list':case 'reviewlist':reviewList(v||'all');break;
  case 'linkShot':copyLink(true);break;
  case 'linkBoard':copyLink(false);break;
- case 'share':dialog('Compartir storyboard','<p>Quien tenga el enlace podrá ver el montaje y comentar los cuadros. La generación de imágenes queda en la PC del estudio.</p><div class="sharelinks">'+btn('linkBoard','Copy','Copiar enlace al storyboard','btn black')+btn('linkShot','Link2','Copiar enlace al plano '+esc(shot().id),'btn')+'</div>');break;
- case 'help':dialog('Atajos',Object.entries({'C':'Comentar el cuadro','Espacio':'Reproducir o pausar','←  →':'Plano anterior o siguiente',',  .':'Retroceder o avanzar un fotograma','Inicio':'Ir al comienzo','V':'Mostrar u ocultar marcas','F':'Ampliar el visor','G':'Ver todos los planos','0':'Ajustar la imagen','L':'Buscar','M':'Silenciar o activar el audio'}).map(([k,label])=>'<div class="sheetline between">'+label+'<span class="key">'+k+'</span></div>').join(''));break;
+ case 'share':dialog('Compartir storyboard','<p>Quien tenga el enlace podrá ver el montaje y comentar los cuadros. Para reemplazar o regenerar imágenes hace falta la PC del estudio.</p><div class="sharelinks">'+btn('linkBoard','Copy','Copiar enlace al storyboard','btn black')+btn('linkShot','Link2','Copiar enlace al plano '+esc(shot().id),'btn')+'</div>');break;
+ case 'help':dialog('Atajos',Object.entries({'C':'Comentar el cuadro','R':'Reemplazar la imagen','Mayús + D':'Descargar el cuadro','Ctrl + V':'Pegar una imagen','Espacio':'Reproducir o pausar','←  →':'Plano anterior o siguiente',',  .':'Retroceder o avanzar un fotograma','Inicio':'Ir al comienzo','V':'Mostrar u ocultar marcas','F':'Ampliar el visor','G':'Ver todos los planos','0':'Ajustar la imagen','L':'Buscar','M':'Silenciar o activar el audio'}).map(([k,label])=>'<div class="sheetline between">'+label+'<span class="key">'+k+'</span></div>').join(''));break;
  }
 }
 let dragStart;

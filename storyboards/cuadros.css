@@ -1,0 +1,27 @@
+#frameActions{right:20px;bottom:16px;z-index:4}
+#frameActions button{height:34px;border-radius:8px;gap:7px;padding:0 12px;font-size:12.5px;font-weight:580;line-height:1}
+#frameActions button:hover,#frameActions button:focus-visible{background:#ffede5;color:#bd3d0b}
+#frameActions.stacked:not(.flat){flex-direction:column;align-items:stretch}
+#frameActions.stacked:not(.flat) button{justify-content:flex-start}
+#frameActions.stacked:not(.flat) i{width:auto;height:1px;margin:1px 4px}
+#frameActions.compact button span,#frameActions.flat button span{display:none}
+#frameActions.compact button,#frameActions.flat button{width:34px;padding:0;justify-content:center!important}
+#frameActions:not(.hasUndo) #frameRestore,.playing #frameActions,.overview #frameActions{display:none}
+#frameActions #frameRestore{color:#c64916;padding:0 9px}
+#frameActions.hasUndo #frameRestore{justify-content:center}
+#frameNotice,#dropPoster{position:absolute;z-index:8;display:flex;bottom:18px;left:50%;transform:translateX(-50%);max-width:min(90%,540px);width:max-content;gap:12px;align-items:center;padding:10px 12px 10px 16px;border-radius:11px;background:#191a1d;color:#fff;box-shadow:0 6px 24px #15161923;font-size:13px;line-height:1.35;font-weight:500}
+#frameNotice[data-state=error]{background:#842d13}
+#frameUndo{color:#ffab79;font-weight:650;white-space:nowrap}
+#frameUndo:hover{text-decoration:underline}
+#frameClose{flex:0 0 24px;height:24px;color:#fff;border-radius:5px}
+#frameClose:hover{background:#ffffff29}
+.frameSpinner{display:inline-block;flex:none;width:14px;height:14px;border:2px solid #ffffff55;border-top-color:#ff7844;border-radius:50%;animation:frameSpin .7s linear infinite}
+@keyframes frameSpin{to{transform:rotate(1turn)}}
+#dropPoster{z-index:9;bottom:24px;pointer-events:none;border:1px solid #ff7b42;border-radius:100px;padding:12px 18px;max-width:95%;text-align:center}
+#artboard.frameDrop,.tile.frameDrop,.clip.frameDrop .tilepic{outline:3px solid #ff6323;outline-offset:-3px;box-shadow:0 0 0 5px #ff78352b}
+#artboard.frameDrop:after,.clip.frameDrop .tilepic:after{content:'';position:absolute;inset:0;background:#ff60141c;box-shadow:inset 0 0 0 3px #ff6323;pointer-events:none}
+#newShotPreview{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;pointer-events:none}
+@media(max-width:1070px){#frameActions{right:12px;bottom:11px}}
+@media(max-width:650px){#frameActions{right:6px;bottom:8px;padding:3px}#frameActions button{height:32px}#frameNotice,#dropPoster{font-size:12px;bottom:8px;max-width:97%;gap:7px;padding:8px 9px}}
+@media(prefers-reduced-motion:reduce){.frameSpinner{animation:none}}
+
