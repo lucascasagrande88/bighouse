@@ -92,6 +92,7 @@
   finally{clearTimeout(waiting);downloading=false;controls()}
  }
  async function write(op,t,file){
+  if(window.PlanoPost?.pending)throw Error('Guardá los ajustes del montaje antes de reemplazar el cuadro.');
   if(!stillCurrent(t))throw Error('La versión cambió. Revisá el cuadro antes de reemplazarlo.');
   let access;
   try{const r=await fetch(base+'session',settings(18000));if(!r.ok)throw Error();access=await r.json()}

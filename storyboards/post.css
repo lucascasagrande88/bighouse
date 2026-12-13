@@ -1,0 +1,84 @@
+/* A dock above the transport. Opening it never consumes the filmstrip. */
+body:not(.focus){--postHead:40px;--postExtra:0px;--dock:calc(var(--postHead) + var(--postExtra));grid-template-rows:var(--bar) minmax(0,1fr) calc(var(--tl) + var(--dock))}
+body.postOpen:not(.focus){--postExtra:96px}
+body:not(.focus) #strip{height:calc(100% - var(--ph) - var(--dock))}
+#postBar{position:relative;background:white;border-bottom:1px solid var(--div);height:var(--dock);font:500 12px/1.2 'Segoe UI',system-ui,sans-serif;color:var(--fg)}
+#postBar [hidden],.focus #postBar,#postImage[hidden]{display:none!important}
+#postBar.saving{pointer-events:none;opacity:.78}
+#postBar button,#postBar input,#postBar select{font:inherit;white-space:nowrap}
+#postBar button,#postScope{display:inline-flex;align-items:center;justify-content:center;height:27px;gap:5px;border:0;padding:0 9px;background:transparent;border-radius:6px;cursor:pointer;font-weight:600}
+#postBar button:hover:not(:disabled),#postBar button:focus-visible{background:#edeef1}
+#postBar button:disabled{cursor:default;opacity:.47}
+#postBar :focus-visible,.dragtime:focus-visible{outline:2px solid #ff6832;outline-offset:1px}
+#postTop,#postNav,#postTools,.motionMode,#postTime{display:flex;align-items:center}
+#postTop{height:var(--postHead);gap:5px;padding:0 17px}
+#postBar #showPost{background:#f1f2f4;gap:7px}
+#showPost svg:last-child{width:13px}
+#showPost[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+#postBar #showPost[aria-expanded=true],#postBar button[aria-pressed=true],#postBar .isPlaying{background:#ffede5;color:#b8380c}
+#showPost i{display:none}
+#showPost.hasFx i{display:block;width:6px;height:6px;background:var(--ac);border-radius:50%}
+#postId,#shotScope,#postPair,#durationFrames{font:600 12px var(--mono);white-space:nowrap}
+#postId{margin-left:12px;padding-right:4px}
+#postPair,#durationFrames{font-size:11px;color:#646872;font-weight:400;margin-left:3px}
+#postPair{margin-left:12px}
+#postTime{background:#f2f3f5;border-radius:6px;font:500 12px var(--mono)}
+#postTime label{display:flex;align-items:center;padding:0 6px 0 1px;gap:2px}
+#postTime button{font:500 17px system-ui;width:26px;padding:0}
+#postTime #shotSeconds{font:500 12px var(--mono);max-width:50px;height:23px;border:none;box-shadow:none;padding:0 2px;text-align:center;background:white;border-radius:4px;user-select:text}
+.postSpace{flex:1}
+#postTop #postExport{background:#202125;color:white;padding:0 13px;height:29px;gap:4px}
+#postTop #postExport:hover{background:#3b3c41}
+#postTop #postExport:disabled{opacity:1;background:#555960}
+#postTop #savePost.pending,#postTop #savePost.pending:hover{color:white;background:#d44612}
+#postTop #previewShot{margin-right:2px}
+#postTop #backPost,#postTop #nextPost{padding:0 5px}
+#postDesk{height:var(--postExtra);background:#fafafb;border-top:1px solid #ededef;padding:4px 18px 8px}
+#postNav{height:31px;gap:4px}
+#postNav button,#postNav select{height:24px}
+#postNav select{background:white;border:1px solid #dbdce1;min-width:110px;padding:0 6px;color:#383b41}
+#postNav b{font-size:11px;color:#656872}
+.postRule{width:1px;height:15px;background:#dcdde1;margin:0 8px}
+#postNav #resetPost{font-size:11px;color:#646772}
+#postTools{height:calc(100% - 31px);gap:clamp(14px,2.8vw,52px);padding:2px 8px 0;overflow-x:auto;scrollbar-width:thin}
+.postRange{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px;min-width:122px;flex:1;font-weight:600}
+.postRange output{font:11.5px var(--mono);color:#5c5e64}
+#postTools input[type=range]{grid-column:1/-1;appearance:none;-webkit-appearance:none;background:transparent;box-shadow:none;margin:0;width:100%;height:16px;cursor:ew-resize;border:none;padding:0;accent-color:var(--ac);touch-action:none}
+#postTools input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(to right,var(--ac) var(--pc),#dcdde0 var(--pc))}
+#postTools input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;height:12px;width:12px;border-radius:50%;margin-top:-4.5px;background:white;box-shadow:0 1px 4px #0003,0 0 0 1px #0002}
+.postRange:has(:disabled){opacity:.45}
+#postTools[data-page="1"] .postRange,#postTools[data-page="2"] .postRange{max-width:365px}
+#postTools small{max-width:180px;min-width:120px;font-size:11px;line-height:1.35;color:#656872}
+.motionMode{border-radius:8px;border:1px solid #dedfe3;padding:2px;gap:2px;background:white}
+#postTools .motionMode button{min-width:68px}
+#postView,#postImage,#postShade{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none;user-select:none}
+#postView{overflow:hidden;background:black}
+#postView #art,#postImage{object-fit:contain;background:black;transform-origin:center}
+#postShade{background:radial-gradient(ellipse farthest-corner at 50% 50%,transparent 24%,#000 100%);opacity:0}
+#artboard{overflow:hidden}
+#clips .clip .dragtime{position:absolute;top:0;bottom:0;right:-6px;width:13px;cursor:ew-resize;z-index:2;touch-action:none;display:flex;align-items:center;justify-content:center}
+#clips .dragtime:after{content:"";position:static;width:5px;height:34%;min-height:14px;max-height:30px;background:#fff;border-radius:6px;box-shadow:0 0 0 1px #0004,0 1px 3px #0003}
+#clips .clip.active .dragtime:after,#clips .dragtime:hover:after,#clips .dragtime:focus-visible:after{background:var(--ac);box-shadow:0 0 0 1px white,0 1px 3px #0003;height:70%;max-height:50px}
+#cutTip{position:fixed;pointer-events:none;transform:translateX(-50%);background:#202125;color:white;padding:7px 12px;border-radius:7px;font:600 12px var(--mono);z-index:40;box-shadow:0 2px 7px #0002;white-space:nowrap}
+.rolling,.rolling *{cursor:ew-resize!important;user-select:none}
+@media(max-width:1000px){#postPair,#previewShot span{display:none}#postTop{padding:0 10px}#postTools{gap:16px}.postRange{min-width:107px}}
+@media(max-width:780px){
+ #postTop{gap:4px}#postId{margin-left:4px}#showPost .postLong,#durationFrames,#postExport span{display:none}
+ #postTop #postExport{padding:0 9px}#postDesk{padding:3px 8px}#postTools{padding:0 4px}
+}
+@media(max-width:600px){
+ #postBar{font-size:11px}#postTop{gap:2px;padding:0 6px}
+ #postTop #showPost{padding:0 5px;gap:2px}#showPost svg:last-child,#postTop #nextPost,#postTop #savePost:not(.pending),#postTop #previewShot{display:none}
+ #postTop #savePost,#postTop #postExport{padding:0 7px}
+ #postTop #postExport svg,#postTop #savePost svg{display:none}#postTime button{width:22px}#postId{font-size:11px;padding-right:1px}
+ #postNav{gap:1px}#postNav button{padding:0 6px}#postNav select{min-width:0;max-width:101px}
+ .postRule{margin:0 3px}#postNav #resetPost{font-size:10px}#postTime #shotSeconds{width:43px}
+ #postTools{display:grid;gap:7px 16px;scrollbar-width:none}#postTools[data-page="0"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #postTools:is([data-page="1"],[data-page="2"]){grid-template-columns:1fr 1fr}
+ .motionMode{grid-column:1/-1;justify-content:center;align-self:end}#postTools .motionMode button{height:23px;flex:1}
+ #postTools small{min-width:0;font-size:10px}.postRange{min-width:0;gap:2px;font-size:10.5px}.postRange output{font-size:10px}
+ body.postOpen:not(.focus){--postExtra:128px}
+}
+@media(max-width:380px){#postTop #showPost span,#postTop #backPost:disabled{display:none}#postNav button{padding:0 3px}.postRange{font-size:10px}#postNav select{max-width:85px}}
+@media(max-height:510px) and (min-width:601px){body:not(.focus){--postHead:33px}body.postOpen:not(.focus){--postExtra:80px}#postDesk{padding:1px 10px}#postTools{scrollbar-width:none}}
+
