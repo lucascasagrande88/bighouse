@@ -91,12 +91,12 @@
   return [Math.max(1,n-max),Math.min(n-1,max)]
  }
  function showTime(){
-  const s=shot(),r=b.shots[pair()],range=bounds();
+  const s=shot(),r=b.shots[pair()],range=local?[1,3600*b.fps]:bounds();
   $('#postId').textContent=s.id;
   if(document.activeElement!==$('#shotSeconds'))$('#shotSeconds').value=String(+(s.frames/b.fps).toFixed(3)).replace('.',',');
   $('#durationFrames').textContent=s.frames+' f';
-  $('#postPair').textContent=r?'↔  '+r.id+'  ·  '+sec(r.frames):'';
-  $('#postPair').title=r?'Si cambiás '+s.id+', '+r.id+' compensa la diferencia.':'';
+  $('#postPair').textContent=local?'':r?'↔  '+r.id+'  ·  '+sec(r.frames):'';
+  $('#postPair').title=local?'':r?'Si cambiás '+s.id+', '+r.id+' compensa la diferencia.':'';
   $('#lessTime').disabled=saving||s.frames<=range[0];$('#moreTime').disabled=saving||s.frames>=range[1];
  }
  function afterTime(f){
@@ -107,13 +107,13 @@
     $('#meta').textContent=[b.shots.length+' planos',tc(total,false),b.format,b.fps+' fps'].join('   ·   ');
   }
  }
- function duration(value){
+ function duration(value,roll=false){
   if(!b||saving)return;
-  const s=shot(),next=b.shots[pair()],n=cl(Math.round(value)||1,...bounds());
+  const s=shot(),next=b.shots[pair()],n=cl(Math.round(value)||1,...(local&&!roll?[1,3600*b.fps]:bounds()));
   if(!Number.isFinite(value)||value<=0){showTime();toast('Ingresá una duración mayor a cero.');return}
   if(n!==Math.round(value))toast('Cada plano necesita al menos un fotograma. Límite de este corte · '+sec(n));
   if(n===s.frames||!begin('time')){showTime();return}
-  if(next)next.frames+=s.frames-n;
+  if(next&&(!local||roll))next.frames+=s.frames-n;
   s.frames=n;afterTime(frame);end()
  }
  $('#shotSeconds').onfocus=e=>{stop();e.target.select()};
@@ -182,7 +182,7 @@
    if(!e.target.closest('.dragtime')||!['ArrowRight','ArrowLeft'].includes(e.key))return;
    e.stopImmediatePropagation();e.preventDefault();
    const j=+e.target.closest('.clip').dataset.clip;choose(j,false);
-   duration(shot().frames+(e.key==='ArrowLeft'?-1:1));
+   duration(shot().frames+(e.key==='ArrowLeft'?-1:1),true);
    film.children[j].querySelector('.dragtime')?.focus({preventScroll:true})
  },true);
   // Separate the whole-film grade from shot overrides and camera direction.
@@ -330,7 +330,7 @@
  art.addEventListener('load',renderView);
  art.addEventListener('error',()=>{graded.hidden=true;art.style.visibility=''});
   const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
- const connectError='Abrí Plano Sunburst en la PC del estudio y permití el acceso a la red local.';
+ const connectError='Abrí Storyboards en la PC del estudio y permití el acceso a la red local.';
  async function request(path,token,payload,video=false){
    const headers=token?{'X-Plano-Session':token}:{};
    if(payload)headers['Content-Type']='application/json';
@@ -406,7 +406,8 @@
    }catch(err){toast(err.message,true)}
    finally{exporting=false;button.disabled=false;button.title=previous;button.innerHTML=label}
  }
- $('#postExport').onclick=movie;
+ $('#postExport').onclick=local?exportMovie:movie;
+ if(local){$('#postExport').innerHTML=icon('M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5')+'Video';$('#postExport').title='Exportar video con audio'}
  if(!local){
    $('#savePost').onclick=savePost;
    $('#backPost').onclick=()=>restorePost(false);
@@ -421,7 +422,7 @@
    })
  }
  window.PlanoPost={
-  duration,point,update,
+  duration,point,update,get geometry(){return geometry},
   get previewing(){return previewEnd!==null},
   get pending(){return !!(edited||gesture||saving||document.activeElement===$('#shotSeconds'))},
   tick(){

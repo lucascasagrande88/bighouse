@@ -96,7 +96,7 @@
   if(!stillCurrent(t))throw Error('La versión cambió. Revisá el cuadro antes de reemplazarlo.');
   let access;
   try{const r=await fetch(base+'session',settings(18000));if(!r.ok)throw Error();access=await r.json()}
-  catch{throw Error('Para reemplazar, abrí Plano Sunburst en la PC del estudio y permití el acceso a la red local.')}
+  catch{throw Error('Para reemplazar, abrí Storyboards en la PC del estudio y permití el acceso a la red local.')}
   if(!access.session||access.revision!==t.rev)throw Error('El editor y la web tienen versiones distintas. Recargá en unos segundos.');
   const answer=await fetch(route(op,t),{...settings(60000),method:'POST',headers:{'Content-Type':'application/octet-stream','X-Plano-Session':access.session},body:file||new Uint8Array([0])});
   const reply=await answer.json();

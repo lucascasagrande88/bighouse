@@ -1,0 +1,10 @@
+header .hubLink{display:inline-flex;align-items:center;padding:0 10px;height:34px;border-radius:8px;font-size:13px;white-space:nowrap;flex-shrink:0}
+header .hubLink:hover{background:#f3f4f6}header .createProject{background:#fff0ea;color:#ab360d}header .createProject:hover{background:#ffdfcf}
+header .brand{font-size:21px;letter-spacing:-1px}header .name{min-width:0}
+@media(max-width:1120px){header .hubLink:not(.createProject) span{display:none}header .brand+.div{margin:0 5px}header .brand{font-size:18px}}
+@media(max-width:970px){header .clean span{display:none}header .hubLink{padding:0 7px}header .brand{font-size:0;gap:0}}
+@media(max-width:770px){header .hubLink span{display:none}header .hubLink{width:32px;padding:0}header .clean,header .btn{padding:0 6px}}
+@media(max-width:470px){header #reviewlist,header [data-a=info]{display:none}header .createProject span{display:inline;font-size:0}header .createProject span:after{content:'Nuevo';font-size:12px}header .createProject{width:auto;padding:0 7px;gap:2px;margin-right:3px}}
+@media(max-width:360px){header .createProject span{display:none}}
+
+@media(max-width:1250px){header #saved{display:none}}

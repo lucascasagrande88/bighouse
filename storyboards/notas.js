@@ -134,7 +134,7 @@ async function studioReq(path,post=null,token=null){
    const params={cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(17000),referrerPolicy:'no-referrer'};
    if(post)Object.assign(params,{method:'POST',headers:{'Content-Type':'application/json','X-Plano-Session':token},body:JSON.stringify(post)});
    res=await fetch(studioAddress+path,params);
- }catch{throw new Error('No se pudo conectar con Plano en esta PC. Abrí Plano Sunburst y permití el acceso a la red local en tu navegador.')}
+ }catch{throw new Error('No se pudo conectar con Storyboards en esta PC. Abrí Storyboards y permití el acceso a la red local en tu navegador.')}
  const result=await res.json();
  if(!res.ok)throw new Error(result.error||'No se pudo iniciar la generación.');
  return result;
