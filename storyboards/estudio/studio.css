@@ -41,3 +41,12 @@ body[data-editor] #postExport{white-space:nowrap}
 @media(max-width:1000px){body[data-editor] header .clean span{display:none}body[data-editor] #saved{display:none}}
 @media(max-width:720px){#shelf nav{gap:5px;padding:0 16px;flex-wrap:wrap;height:auto;min-height:66px;padding-block:12px}#shelf .brand{font-size:18px}#shelf .brand img{width:24px}#shelf nav .btn,#shelf nav .clean{font-size:12px;padding:0 8px}body[data-editor] header .btn span{display:none}body[data-editor] #tabs{gap:11px}body[data-editor] #bottom{display:none}body[data-editor] #shot .shot-title{flex:1;min-width:0}#cards .addCard{min-height:100px;flex-direction:row}#cards .addCard svg{width:40px;height:40px;padding:9px}body[data-editor] #detail .mini{margin:2px 0}#empty .uploadHere{font-size:12px;padding:10px}#modal .sticky{bottom:-14px}}
 @media(max-width:450px){#shelf nav{justify-content:space-between}#shelf nav .brand{width:100%;justify-content:flex-start;margin-bottom:6px}#shelf nav .grow{display:none}body[data-editor] header .brand{display:none}body[data-editor] #tabs{gap:9px}body[data-editor] header #name{font-size:13px}body[data-editor] header .hubLink{flex-shrink:0}}
+
+body[data-editor] #bottom .btn{flex:1 1 0;min-width:0;width:auto;padding:0 9px}
+#modal .danger{color:#b13613;margin-right:auto}
+#modal .copyHint{display:block;max-width:45ch;line-height:1.6;margin-top:12px}
+body[data-editor] #shot .shot-title{text-align:left;font-weight:630}
+body[data-editor] .name{cursor:pointer}
+body[data-editor] #detail .mini{flex-wrap:wrap}
+body[data-editor] #detail .mini .ico{width:27px}
+@media(max-width:850px){#modal.wide{width:min(95vw,640px)}}

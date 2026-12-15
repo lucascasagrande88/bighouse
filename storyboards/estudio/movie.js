@@ -2,7 +2,7 @@
 function exportMovie(){
  stop();if(working)return;
  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)return toast('Para exportar el video, usá Chrome o Edge en la computadora.',true);
- const mime=['video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+ const mime=['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
  if(!mime)return toast('Este navegador no permite grabar el montaje.',true);
  runBusy('Preparando video…',()=>recordMovie(mime))
 }
@@ -48,14 +48,16 @@ async function recordMovie(mime){
  rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
  rec.start(1000);const startTime=performance.now(),audioStart=context?.currentTime;source?.start();
  while(!cancelled){
-  const t=context?context.currentTime-audioStart:(performance.now()-startTime)/1000;
+  const elapsed=(performance.now()-startTime)/1000;
+  const t=context?context.currentTime-audioStart:elapsed;
+  if(elapsed>t+.45&&elapsed>1)throw Error('Se desincronizó la grabación. Cerrá otras aplicaciones y volvé a exportar.');
   if(t>=total/b.fps)break;
   draw(Math.floor(t*b.fps));progressBox.querySelector('p').textContent='Exportando '+Math.floor(t*b.fps/total*100)+' % · Mantené esta pestaña abierta';
   await new Promise(ok=>setTimeout(ok,Math.max(5,500/b.fps)))
  }
  if(rec.state!=='inactive')rec.stop();await done;
  if(failure)throw failure;
- if(!cancelled){if(!parts.length)throw Error('No se generó el video.');downloadFile(new Blob(parts,{type:mime}),fileTitle()+(mime.startsWith('video/mp4')?'.mp4':'.webm'))}
+ if(!cancelled){if(!parts.length)throw Error('No se generó el video.');const out=new Blob(parts,{type:mime});const probe=document.createElement('video'),url=URL.createObjectURL(out);try{await new Promise(ok=>{probe.onloadedmetadata=probe.onerror=ok;probe.src=url;setTimeout(ok,2000)});if(Number.isFinite(probe.duration)&&Math.abs(probe.duration-total/b.fps)>.25)throw Error('El video quedó fuera de tiempo. Cerrá otras aplicaciones y reintentá la exportación.');downloadFile(out,fileTitle()+(mime.startsWith('video/mp4')?'.mp4':'.webm'))}finally{URL.revokeObjectURL(url)}}
  }finally{
  document.removeEventListener('visibilitychange',lost);
  if(rec&&rec.state!=='inactive')rec.stop();

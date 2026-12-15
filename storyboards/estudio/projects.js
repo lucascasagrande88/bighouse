@@ -94,7 +94,7 @@ async function runBusy(label,work){
 function refreshBoard(rewind=true){
  stop();grid=false;idx=cl(idx,0,b.shots.length-1);timing();if(rewind)frame=offsets[idx];resetDraft();
  document.title=b.title+' · Storyboards';$('#name').textContent=b.title;
- $('#meta').textContent=[b.shots.length+' planos',tc(total,false),b.format,b.fps+' fps'].join('  ·  ');
+ $('#meta').textContent=[b.shots.length+(b.shots.length===1?' plano':' planos'),tc(total,false),b.format,b.fps+' fps'].join('  ·  ');
  $('#total').textContent=tc(total);$('#sound').innerHTML=ic('Music2',16)+'<span class="ell">'+esc(b.audioName||'Agregar música')+'</span>';
  $('#sound').dataset.a='music';$('#sound').title='Editar música';
  document.body.classList.toggle('noaudio',!b.audio);$('#vol').disabled=!b.audio;vol();
@@ -139,7 +139,7 @@ async function projects(){
  for(const card of list.sort((a,c)=>c.updated-a.updated)){
  const cover=card.cover?'<img alt="" src="'+assetURL(card.id,card.cover)+'">':ic('Film',36);
  const time=new Date(card.updated).toLocaleDateString('es-AR',{day:'numeric',month:'short'});
- cards.insertAdjacentHTML('beforeend','<button class="projectCard" data-a="open" data-v="'+esc(card.id)+'"><span class="cover">'+cover+'</span><span class="cardInfo"><small>BORRADOR · '+esc(time)+'</small><strong>'+esc(card.title)+'</strong><span>'+card.count+' planos · '+formatTime(card.duration)+' · '+esc(card.format)+'</span></span></button>')
+ cards.insertAdjacentHTML('beforeend','<button class="projectCard" data-a="open" data-v="'+esc(card.id)+'"><span class="cover">'+cover+'</span><span class="cardInfo"><small>BORRADOR · '+esc(time)+'</small><strong>'+esc(card.title)+'</strong><span>'+card.count+(card.count===1?' plano · ':' planos · ')+formatTime(card.duration)+' · '+esc(card.format)+'</span></span></button>')
  }
 }
 function downloadFile(blob,name){
@@ -161,7 +161,7 @@ function validateBoard(p){
  const str=x=>typeof x==='string', key=s=>str(s)&&/^[a-z0-9_-]{1,60}$/i.test(s);
  const fx=o=>!o||Object.entries(o).every(([k,v])=>/^(light|warmth|saturation|sharp|vignette|contrast|zoom|hand|scale|x|y)$/.test(k)&&Number.isFinite(v)&&Math.abs(v)<=100);
  const valid=()=>str(p.title)&&formats.includes(p.format)&&fpsChoices.includes(p.fps)&&fx(p.grade)&&Array.isArray(p.peaks)&&p.peaks.every(n=>Number.isFinite(n)&&n>=0&&n<=1)&&(!p.audio||key(p.audio)&&p.media.has(p.audio)&&Number.isFinite(p.audioDuration)&&p.audioDuration>0)&&Array.isArray(p.shots)&&p.shots.length>0&&p.shots.length<=2000&&p.shots.every(s=>key(s.id)&&str(s.title)&&!s.poster&&(!s.file||key(s.file)&&p.media.has(s.file))&&Number.isInteger(s.frames)&&s.frames>0&&s.frames<=3600*p.fps&&fx(s.post)&&Object.hasOwn(statusNames,s.status)&&Array.isArray(s.notes)&&s.notes.every(n=>key(n.id)&&Number.isInteger(n.number)&&str(n.text)&&['general','point'].includes(n.kind)&&[n.x,n.y].every(Number.isFinite)&&Array.isArray(n.points)&&!n.points.length));
- if(!valid()||p.shots.reduce((sum,s)=>sum+s.frames,0)>p.fps*14400)throw Error('Hay datos inválidos en la copia.')
+ if(!Number.isSafeInteger(p.serial)||p.serial<1||p.serial>1000000||!valid()||p.shots.reduce((sum,s)=>sum+s.frames,0)>p.fps*14400)throw Error('Hay datos inválidos en la copia.')
 }
 async function restore(file){
  const len=new DataView(await file.slice(0,4).arrayBuffer()).getUint32(0);

@@ -104,7 +104,7 @@
   paint();sidebar();timeline(false);highlight();reveal();showTime();
   if(local){
     $('#total').textContent=tc(total);
-    $('#meta').textContent=[b.shots.length+' planos',tc(total,false),b.format,b.fps+' fps'].join('   ·   ');
+    $('#meta').textContent=[b.shots.length+(b.shots.length===1?' plano':' planos'),tc(total,false),b.format,b.fps+' fps'].join('   ·   ');
   }
  }
  function duration(value,roll=false){

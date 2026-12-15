@@ -90,8 +90,8 @@ function commitEdit(index=idx){
  idx=index;modal.close();refreshBoard();persist()
 }
 async function addShots(files,lines,seconds,fitMusic,split){
- const added=await buildShots(b,files,lines,seconds);
  const only=b.shots.length===1&&!shot().file&&!shot().action&&!shot().notes.length&&shot().title==='Sin título';
+ const added=await buildShots(only?{...b,serial:0}:b,files,lines,seconds);
  const at=only?0:idx+1;
  const previous=shot();
  remember();moveMedia(b,added);
@@ -197,8 +197,21 @@ act=function(a,v=''){
  case 'image':return $('#replaceFile').click();
  case 'edit':return editDialog();
  case 'applyShot':return editShot();
- case 'settings':return dialog('Proyecto',label('Nombre',input('newtitle',b.title))+label('Formato',select('fmt',formats,b.format))+'<div class="row end">'+actionBtn('cancelSettings','Cancelar')+actionBtn('applyProject','Guardar','Check',true)+'</div>');
+ case 'settings':return dialog('Proyecto',label('Nombre',input('newtitle',b.title))+label('Formato',select('fmt',formats,b.format))+'<div class="row end">'+btn('deleteProject','','Eliminar proyecto','clean danger')+actionBtn('cancelSettings','Cancelar')+actionBtn('applyProject','Guardar','Check',true)+'</div>');
  case 'cancelSettings':return modal.close();
+ case 'deleteProject':return dialog('Eliminar proyecto','<p>Vas a borrar <b>'+esc(b.title)+'</b> y sus archivos de este navegador. Esta acción es definitiva.</p><div class="row wrap end">'+actionBtn('close','Cancelar')+actionBtn('confirmDeleteProject','Eliminar proyecto','X',true)+'</div>');
+ case 'confirmDeleteProject':return runBusy('Eliminando…',async()=>{
+ await flush();const db=await projectDB;
+ await new Promise((yes,no)=>{
+  const tx=db.transaction(['cards','boards'],'readwrite'),request=tx.objectStore('cards').get(b.id);
+  request.onsuccess=()=>{
+   if(request.result?.updated!==b.updated){tx.abort();return}
+   tx.objectStore('cards').delete(b.id);tx.objectStore('boards').delete(b.id)
+  };
+  tx.oncomplete=yes;tx.onabort=()=>no(Error('No se pudo eliminar. Comprobá que el proyecto no haya cambiado en otra pestaña.'))
+ });
+ await projects()
+ });
  case 'applyProject':remember();b.title=ownTitle();b.format=$('#fmt').value;return commitEdit();
  case 'undo':return undoBoard();
  case 'left':case 'right':{
