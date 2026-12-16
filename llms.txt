@@ -26,3 +26,7 @@ This is Lucas Casagrande's official personal portfolio. Each project page descri
 - [Prensa, biografía y catálogos](https://lucascasagrande.com/prensa/): Trayectoria, press kit, PDFs de obra y propuestas de charlas y talleres.
 - [Press, biography and catalogues](https://lucascasagrande.com/en/prensa/): Background, press kit, artwork PDFs, talks and workshops.
 - [CHIMICHURRI](https://chimichurridiseno.com/): Estudio de diseño, comunicación y soluciones digitales dirigido por Lucas.
+
+## IA / AI
+- [Publicidad, gráfica y cortos](https://lucascasagrande.com/ia/)
+- [Advertising, print and short films](https://lucascasagrande.com/en/ia/)

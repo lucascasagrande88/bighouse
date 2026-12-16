@@ -90,7 +90,11 @@
   <url>
     <loc>https://lucascasagrande.com/work/youtopia-vitacura/</loc>
   </url>
-  <url>
-    <loc>https://lucascasagrande.com/wow-moments/</loc>
-  </url>
+  
+  <url><loc>https://lucascasagrande.com/ia/</loc></url>
+  <url><loc>https://lucascasagrande.com/ia/everfresh/</loc></url>
+  <url><loc>https://lucascasagrande.com/ia/santander/</loc></url>
+  <url><loc>https://lucascasagrande.com/ia/clones/</loc></url>
+  <url><loc>https://lucascasagrande.com/ia/al-lado-del-camino/</loc></url>
+  <url><loc>https://lucascasagrande.com/ia/i-cant-stop/</loc></url>
 </urlset>
