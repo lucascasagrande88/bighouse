@@ -253,7 +253,7 @@ def _schema(parser, canonical, lang, project, projects, artworks, root, video_me
                                    "Creative workshops"]}
         graph.append(service)
         page["mentions"] = {"@id": service["@id"]}
-        reel = next((p for p in projects if p.get("slug") == "reel-2026"), None)
+        reel = next((p for p in projects if p.get("slug") == "reel-2025"), None)
         if reel:
             vid = str(reel.get("vid", ""))
             metadata = (video_metadata or {}).get(vid, {})

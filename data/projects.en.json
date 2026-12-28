@@ -1,6 +1,6 @@
 [
   {
-    "slug": "reel-2026",
+    "slug": "reel-2025",
     "num": "01",
     "title": "REEL / 2025",
     "sub": "A selection of concept, design and motion",
@@ -12,7 +12,7 @@
     "img": "/assets/projects/reel-2025-final-cover.webp",
     "vid": "957330193",
     "body": "A collection of excerpts from Lucas Casagrande’s work in concept, design, animation and direction. Brand films, characters, products and audiovisual identities come together in an edit that moves through different approaches to motion and 3D.",
-    "url": "/work/reel-2026/",
+    "url": "/work/reel-2025/",
     "vimeo": "https://vimeo.com/957330193",
     "focus": "The reel connects a selection of work through rhythm, light and transformations of the image.",
     "video_status": "exact_title_match",
@@ -72,7 +72,9 @@
     "focus": "The object as a starting point: changing its scale, exploring its material qualities and turning it into an identity that moves between the city and its screens.",
     "vid": "919432223",
     "video_status": "exact_title_match",
-    "role": null,
+    "role": "3D opening film, motion identities for the event screens and videos combining footage of Rio with digital objects.",
+    "duration": 32,
+    "year": "2024",
     "category": "Experiences & FOOH",
     "sections": [
       {

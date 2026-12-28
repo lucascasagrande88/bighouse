@@ -3,7 +3,21 @@
   "policy": "Evidence for editorial content. Upload dates are not treated as project dates. Credits only when explicitly stated by the author. Pandora integration is handled separately.",
   "projects": [
     {
-      "slug": "reel-2026",
+      "slug": "reel-2025",
+      "source_url": "https://vimeo.com/957330193",
+      "verified_title": "REEL LUCASCASAGRANDE - 2025",
+      "author": "Lucas Casagrande",
+      "basis": "data/video-publication.json, video 957330193. The title identifies this edition."
+    },
+    {
+      "slug": "pandora",
+      "source_url": "https://chimichurridiseno.com/ia-aplicada/",
+      "verified_title": "Pandora in Rio",
+      "author": "Lucas Casagrande",
+      "basis": "Lucas describes his contribution on the course page. The storyboard explicitly names Rio de Janeiro 2024. Vimeo 919432223 confirms the 32-second opening. No studio credit inferred."
+    },
+    {
+      "slug": "reel-2024-archive",
       "source_url": "https://vimeo.com/850730171",
       "metadata_url": "https://vimeo.com/api/v2/video/850730171.json",
       "verified_title": "LUCAS CASAGRANDE - WORKREEL 2024",

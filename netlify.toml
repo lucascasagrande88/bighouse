@@ -15,6 +15,31 @@
   status = 301
   force = true
 
+# The 2025 edition was originally linked under the wrong year.
+[[redirects]]
+  from = "/work/reel-2026/"
+  to = "/work/reel-2025/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/work/reel-2026/index.html"
+  to = "/work/reel-2025/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/work/reel-2026/"
+  to = "/en/work/reel-2025/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/work/reel-2026/index.html"
+  to = "/en/work/reel-2025/"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/work/jump-saudi/*"
   to = "/work/mtv-bull-on-drugs/"
